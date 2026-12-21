@@ -920,6 +920,7 @@ const X=[['🧩','ബുദ്ധിചോദ്യങ്ങൾ ശരിയാ�
 CATS.forEach(k=>X.push([k[1],k[2]+' വിഭാഗത്തിലെ കാർഡുകൾ','tc_'+k[0],[5,10],[5,10]]));
 X.forEach(x=>x[3].forEach((t,i)=>A.push([x[0],x[1]+' ('+t+')',c[x[2]]||0,t,x[4][i]])));return A};
 
+var QX=[];
 /* ===== v4: കൂടുതൽ സംശയോത്തരങ്ങൾ, ശബ്ദത്തിൽ ചോദിക്കൽ, ⓕ ഐക്കൺ, ഹോം ബട്ടണുകൾ, ക്രമീകരണം ===== */
 const QB=[
 ['പൂച്ച എന്തിനാണ് മ്യാവൂ എന്ന് പറയുന്നത്?','പൂച്ച മ്യാവൂ പറയുന്നത് മനുഷ്യരോട് സംസാരിക്കാനാണ്. വിശക്കുമ്പോഴും സ്നേഹം കാണിക്കാനും അത് മ്യാവൂ പറയും.','പൂച്ച മ്യാവൂ കരയുന്നു ശബ്ദം പൂസി'],
@@ -1004,7 +1005,7 @@ function nrm(t){return String(t).toLowerCase().replace(/[ൻൽർൾൺൿ]/g,c
 const stm=w=>w.length>5?w.slice(0,5):w;
 function toks(t){return nrm(t).split(' ').filter(w=>w.length>=2&&!STOPP.some(s=>w.startsWith(s)||(w.length>=3&&s.startsWith(w)&&w.length>=4)))}
 let KB=null;
-function kbInit(){if(KB)return KB;const docs=[...store.get('taught',[]).map(x=>({k:'qa',d:x,h:x[0]+' '+(x[2]||''),b:x[1]})),...QA.map(x=>({k:'qa',d:x,h:x[0]+' '+(x[2]||''),b:x[1]})),...TC.map(x=>({k:'tc',d:x,h:x[2],b:x[3]})),...ST.map(x=>({k:'st',d:x,h:x[0],b:x[1]}))];
+function kbInit(){if(KB)return KB;const docs=[...(window.QX||[]).map(x=>({k:'qa',d:x,h:x[0]+' '+(x[2]||''),b:x[1]})),...store.get('taught',[]).map(x=>({k:'qa',d:x,h:x[0]+' '+(x[2]||''),b:x[1]})),...QA.map(x=>({k:'qa',d:x,h:x[0]+' '+(x[2]||''),b:x[1]})),...TC.map(x=>({k:'tc',d:x,h:x[2],b:x[3]})),...ST.map(x=>({k:'st',d:x,h:x[0],b:x[1]}))];
 const df={};docs.forEach(o=>{o.H=new Set(toks(o.h).map(stm));o.B=new Set(toks(o.b).map(stm));new Set([...o.H,...o.B]).forEach(g=>df[g]=(df[g]||0)+1)});KB={docs,df,n:docs.length};return KB}
 function tbFind(text){const K=kbInit(),Q=[...new Set(toks(text).map(stm))];if(!Q.length)return null;const idf=g=>Math.log(1+K.n/((K.df[g]||0)+1));
 const tot=Q.reduce((a,g)=>a+idf(g),0);let best=null,bs=0;
@@ -1153,7 +1154,7 @@ const _vh5=viewHome;viewHome=function(){_vh5();const m=$('#main');m.insertBefore
 
 /* ---------- ഹോം ബട്ടണുകൾ (12) ---------- */
 function launcher(){const sp=store.get('spin:'+today(),-1),ready=(sp<0&&spinReady())||store.get('xs',0)>0,sur=!store.get('sur:'+today(),null);
-const T=[[TICON(46),'റിയ',()=>viewTeacher(true)],['🎮','കളികൾ',()=>{tab='play';show()}],['🎡','സ്പിൻ',()=>viewSpin(),ready],['📚','പഠിക്കാം',()=>{tab='learn';show()}],['📖','കഥകൾ',()=>{viewTeacher(true);tbStory()}],['🧩','ബുദ്ധിക്കളി',()=>{viewTeacher(true);tbIQ(true)}],['🏆','ചാലഞ്ചുകൾ',()=>viewChal()],['🌈','എന്റെ ദിവസം',()=>{tab='day';show()}],['👭','രണ്ടുപേർ കളി',()=>viewTwo()],['🛍️','ഷോപ്പ്',()=>viewShop()],['🎨','വര',()=>viewDraw()],['🗂️','ശേഖരം',()=>viewColl()]];
+const T=[[TICON(46),'റിയ',()=>viewTeacher(true)],['🎮','കളികൾ',()=>{tab='play';show()}],['🎡','സ്പിൻ',()=>viewSpin(),ready],['📚','പഠിക്കാം',()=>{tab='learn';show()}],['📖','കഥകൾ',()=>{viewTeacher(true);tbStory()}],['🔥','റിയയുടെ ചാലഞ്ച്',()=>{viewTeacher(true);tbCh(true)}],['🏆','ചാലഞ്ചുകൾ',()=>viewChal()],['🌈','എന്റെ ദിവസം',()=>{tab='day';show()}],['👭','രണ്ടുപേർ കളി',()=>viewTwo()],['🛍️','ഷോപ്പ്',()=>viewShop()],['🎨','വര',()=>viewDraw()],['🗂️','ശേഖരം',()=>viewColl()]];
 const C=['#7a5cf0','#ff6f91','#ffb020','#38b6a0','#6a8cff','#9b6cf0','#f0883e','#5fb86a','#e45a9b','#e0a000','#2fa3d8','#8a6bd6'];
 const w=document.createElement('div');w.className='card';w.style.padding='12px';
 w.innerHTML=`<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>${T.map((t,i)=>`<button data-lb='${i}' style='position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:88px;padding:8px 4px;background:${C[i]};color:#fff;font-size:15px;line-height:1.2;border-radius:20px'><span style='font-size:34px;line-height:1;display:flex'>${t[0]}</span>${t[1]}${t[3]?`<span style='position:absolute;top:-6px;right:-4px;background:#fff;color:#e03a3a;border-radius:12px;padding:0 8px;font-size:13px;font-weight:800;box-shadow:0 2px 6px #0003'>റെഡി!</span>`:''}</button>`).join('')}</div>`;
@@ -1245,7 +1246,7 @@ const _pf10=parentForm;parentForm=function(){_pf10();$('#par').insertAdjacentHTM
 
 /* ===== v8: ബർത്ത്ഡേ കൗണ്ട്ഡൗണും സർപ്രൈസും ===== */
 SK.push(['🎂','ബർത്ത്ഡേ സ്റ്റാർ',3]);
-const BDD={m:12,d:28,msg:'',gift:'',hint:'',wishes:''};
+const BDD={m:12,d:28,msg:'',gift:'',hint:'',wishes:'',pe:'🐾',pn:'',pm:''};
 const WDEF=['👨‍👩‍👧‍👧 ഫാമിലി ടൂർ','🎢 അമ്യൂസ്മെന്റ് പാർക്കിൽ പോകണം','🏖️ ബീച്ചിൽ പോകണം','🍕 ഇഷ്ടമുള്ള ഭക്ഷണം പുറത്ത് പോയി കഴിക്കണം','🎬 സിനിമയ്ക്ക് പോകണം','📚 പുതിയ കഥാപുസ്തകങ്ങൾ','🎨 വലിയ ആർട്ട് സെറ്റ്','🧸 ഇഷ്ടമുള്ള കളിപ്പാട്ടം','👗 പുതിയ ഡ്രസ്സ്'];
 const wopts=()=>{const l=(bdc().wishes||'').split('\n').map(x=>x.trim()).filter(Boolean);return l.length?l:WDEF};
 const bdc=()=>Object.assign({},BDD,store.get('bd',{}));
@@ -1266,11 +1267,12 @@ function bdOpen(preview){const I=bdInfo();
 if(!I.isToday&&!preview){beep(220);const o=$('#bdo');if(o){o.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-6px)'},{transform:'translateX(0)'}],{duration:350})}
 const h=I.c.hint?`<br>💡 ${esc(I.c.hint)}`:'';const L=['ഇപ്പോൾ തുറക്കാൻ പറ്റില്ല! 🤫','ക്ഷമ വേണം! 😄','ഇത് ബർത്ത്ഡേയ്ക്ക് മാത്രം തുറക്കും! 🎂'];return toast(L[Math.floor(Math.random()*L.length)]+' '+I.days+' ദിവസം കൂടി'+(I.c.hint?' · 💡 '+I.c.hint:''))}
 const done=store.get('bdc:'+I.year,0),c=I.c,name=(profile.nick&&profile.nick!=='Rilu UK')?profile.nick:'റിലു';
-if(!done&&!preview){store.set('bdc:'+I.year,1);store.set('coins',coins()+50);store.set('xs',store.get('xs',0)+2);const O=owned(),i=SK.length-1;if(!O.includes(i)){O.push(i);store.set('stk',O)}}
+if(!done&&!preview){store.set('bdc:'+I.year,1);store.set('coins',coins()+50);store.set('xs',store.get('xs',0)+2);if(c.pn)store.set('petOn',1);const O=owned(),i=SK.length-1;if(!O.includes(i)){O.push(i);store.set('stk',O)}}
 beep(784);setTimeout(()=>beep(988),150);setTimeout(()=>beep(1319),300);confetti();setTimeout(confetti,3500);
 $('#main').innerHTML=`<div class='card' style='text-align:center;padding:22px;background:linear-gradient(160deg,#fff3c4,#ffd3e3)'>${preview?`<div class='small' style='background:#fff;border-radius:10px;padding:4px'>👀 ഇത് പ്രിവ്യൂ മാത്രമാണ് (സമ്മാനങ്ങൾ കണക്കിൽ ചേരില്ല)</div>`:''}<div style='font-size:80px'>🎂</div><h1 style='margin:6px 0;color:#7a2a8a'>ജന്മദിനാശംസകൾ ${esc(name)}!</h1>${I.age?`<div style='font-size:34px;font-weight:800;color:#e0457a'>${I.age} വയസ്സ്! 🥳</div>`:''}
 ${c.msg?`<div class='card' style='background:#fff;margin-top:12px;text-align:left;white-space:pre-wrap;font-size:19px;line-height:1.6'>💌 ${esc(c.msg)}</div>`:`<p style='font-size:19px'>നീ ഞങ്ങളുടെ ഏറ്റവും വലിയ സന്തോഷമാണ്! 💜</p>`}
 ${c.gift?`<div class='card' style='background:#fff;margin-top:10px'><div style='font-size:34px'>🎁</div><b style='font-size:20px'>നിനക്കുള്ള സർപ്രൈസ് സമ്മാനം</b><div style='font-size:22px;margin-top:6px;color:#e0457a'>${esc(c.gift)}</div></div>`:''}
+${c.pn?`<div class='card' style='background:#fff;margin-top:10px'><div style='font-size:34px'>🐾</div><b style='font-size:20px'>നിന്റെ പുതിയ കൂട്ടുകാരൻ/കൂട്ടുകാരി!</b><div style='font-size:70px;margin:4px 0'>${esc(c.pe||'🐾')}</div><div style='font-size:26px;font-weight:800;color:#e0457a'>${esc(c.pn)}</div>${c.pm?`<div style='margin-top:6px'>${esc(c.pm)}</div>`:''}</div>`:''}
 <div id='bdw'></div>
 ${preview?'':`<div class='card' style='background:#fff;margin-top:10px'><b>ബർത്ത്ഡേ സമ്മാനങ്ങൾ 🎉</b><div style='font-size:19px;margin-top:6px'>🪙 +50 കോയിൻ<br>🎡 +2 എക്സ്ട്രാ സ്പിൻ<br>🎂 പുതിയ സ്റ്റിക്കർ: ബർത്ത്ഡേ സ്റ്റാർ</div></div>`}
 <div class='row' style='justify-content:center;margin-top:12px'><button class='ok' id='bdx'>🎡 സ്പിൻ ചെയ്യാം</button><button class='ghost' id='bdb'>← ഹോം</button></div></div>`;
@@ -1291,12 +1293,116 @@ return `<hr><h2>🎂 ബർത്ത്ഡേ സർപ്രൈസ് (രഹ�
 <label for='bdmsg'>റിലുവിനുള്ള സ്നേഹ സന്ദേശം 💌</label><textarea id='bdmsg' rows='4' placeholder='ഉദാ: മോളേ, നിനക്ക് ജന്മദിനാശംസകൾ…'>${esc(c.msg)}</textarea>
 <label for='bdg'>സർപ്രൈസ് സമ്മാനം (എന്താണെന്ന് എഴുതൂ) 🎁</label><input id='bdg' value="${esc(c.gift)}" placeholder='ഉദാ: ഒരു പുതിയ സൈക്കിൾ! അലമാരയിൽ നോക്കൂ'>
 <label for='bdh'>ഒരു ചെറിയ സൂചന (ഓപ്ഷണൽ, കാത്തിരിക്കുമ്പോൾ കാണിക്കും) 💡</label><input id='bdh' value="${esc(c.hint)}" placeholder='ഉദാ: അതിൽ നിറയെ മധുരമാണ്!'>
+<label for='bdpn'>🐾 പെറ്റ് (ബർത്ത്ഡേ ദിവസം മാത്രം കാണിക്കും; ഇല്ലെങ്കിൽ ഒഴിച്ചിടൂ)</label><div class='row'><select id='bdpe' aria-label='പെറ്റ് തരം'>${[['🐱','പൂച്ച'],['🐰','മുയൽ'],['🐶','പട്ടിക്കുട്ടി'],['🐦','കിളി/തത്ത'],['🐠','മീൻ'],['🐹','ഹാംസ്റ്റർ'],['🐢','ആമ'],['🐾','മറ്റ്']].map(x=>`<option value='${x[0]}' ${c.pe===x[0]?'selected':''}>${x[0]} ${x[1]}</option>`).join('')}</select><input id='bdpn' value="${esc(c.pn||'')}" placeholder='പെറ്റിന്റെ പേര്' maxlength='20'></div><input id='bdpm' value="${esc(c.pm||'')}" placeholder='ഒരു ചെറിയ സന്ദേശം (ഓപ്ഷണൽ)' maxlength='80'>
 <label for='bdwl'>റിലുവിന് തിരഞ്ഞെടുക്കാൻ സമ്മാന ഓപ്ഷനുകൾ (ഓരോ വരിയിലും ഒന്ന്) 🌟</label><textarea id='bdwl' rows='6' placeholder='ഒഴിച്ചിട്ടാൽ സാധാരണ ലിസ്റ്റ് വരും'>${esc(c.wishes||WDEF.join('\n'))}</textarea><p class='small'>⚠️ നിങ്ങൾക്ക് നടത്തിക്കൊടുക്കാൻ പറ്റുന്നവ മാത്രം ഇടുക. റിലു തിരഞ്ഞെടുത്തത് താഴെ കാണാം.</p><div id='bdwv'></div>
 <div class='row' style='margin-top:8px'><button class='ok' id='bds'>സൂക്ഷിക്കൂ</button><button class='ghost' id='bdp'>👀 പ്രിവ്യൂ</button></div>`}
 const _pf11=parentForm;parentForm=function(){_pf11();$('#par').insertAdjacentHTML('beforeend',bdAdmin());
-const sv=()=>{store.set('bd',{m:+$('#bdm').value,d:Math.min(31,Math.max(1,+$('#bdd').value||28)),msg:$('#bdmsg').value.trim(),gift:$('#bdg').value.trim(),hint:$('#bdh').value.trim(),wishes:($('#bdwl').value.trim()===WDEF.join('\n')?'':$('#bdwl').value.trim())})};
+const sv=()=>{store.set('bd',{m:+$('#bdm').value,d:Math.min(31,Math.max(1,+$('#bdd').value||28)),msg:$('#bdmsg').value.trim(),gift:$('#bdg').value.trim(),hint:$('#bdh').value.trim(),wishes:($('#bdwl').value.trim()===WDEF.join('\n')?'':$('#bdwl').value.trim()),pe:$('#bdpe').value,pn:$('#bdpn').value.trim(),pm:$('#bdpm').value.trim()})};
 {const L=store.get('bdwl',null);$('#bdwv').innerHTML=L?`<div class='card' style='background:#fff2c2'><b>🎁 റിലു തിരഞ്ഞെടുത്തത്:</b> ${esc(L.w)}<div class='small'>${esc(L.d)}</div></div>`:"<p class='small'>റിലു ഇതുവരെ തിരഞ്ഞെടുത്തിട്ടില്ല</p>"}
 $('#bds').onclick=()=>{sv();toast('സൂക്ഷിച്ചു ✅');parentForm()};$('#bdp').onclick=()=>{sv();bdOpen(true)}};
+
+/* ===== v10: qa.txt ഫയലിൽ നിന്ന് കൂടുതൽ ചോദ്യോത്തരങ്ങൾ ===== */
+function qxParse(t){return t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&l[0]!=='#'&&l.indexOf('|')>0).map(l=>{const p=l.split('|').map(x=>x.trim());return [p[0],p[1]||'',p[2]||'']}).filter(x=>x[0]&&x[1])}
+function qxSet(t){QX=qxParse(t);KB=null}
+function qxLoad(){const c=store.get('qxtxt','');if(c)qxSet(c);
+try{fetch('qa.txt',{cache:'no-cache'}).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{const t=new TextDecoder('utf-8').decode(b);if(t.length>50){qxSet(t);store.set('qxtxt',t)}}).catch(()=>{})}catch(e){}}
+qxLoad();
+const _pf12=parentForm;parentForm=function(){_pf12();$('#par').insertAdjacentHTML('beforeend',`<hr><p class='small'>📘 qa.txt ഫയലിൽ നിന്ന് ഇപ്പോൾ ${QX.length} ചോദ്യോത്തരങ്ങൾ പഠിച്ചിട്ടുണ്ട്. കൂടുതൽ ചേർക്കാൻ GitHub-ലെ qa.txt തുറന്ന് ഏറ്റവും താഴെ "ചോദ്യം | ഉത്തരം | വാക്കുകൾ" എന്ന ഒരു വരി ചേർത്താൽ മതി.</p>`)};
+
+/* ===== v11: റിയയുടെ ചാലഞ്ച്, പെറ്റ്, ബാക്കപ്പ്, പുതിയ പതിപ്പ് അറിയിപ്പ് ===== */
+const APPV=11;
+const CH2=[
+['2, 4, 6, 8, അടുത്ത സംഖ്യ ഏത്?',['9','10','12'],1,'രണ്ടിന്റെ പട്ടിക ഓർത്തുനോക്കൂ'],
+['5, 10, 15, അടുത്തത്?',['18','25','20'],2,'ഓരോ തവണയും 5 കൂട്ടുന്നു'],
+['10, 20, 30, അടുത്തത്?',['35','40','50'],1,'ഓരോ തവണയും 10 കൂട്ടുന്നു'],
+['ശനിയാഴ്ചയ്ക്ക് ശേഷം വരുന്ന ദിവസം?',['ഞായർ','വെള്ളി','തിങ്കൾ'],0,'ആഴ്ച ഓർക്കൂ: ഞായർ തിങ്കൾ ചൊവ്വ...'],
+['ബുധനാഴ്ചയ്ക്ക് മുമ്പുള്ള ദിവസം?',['ചൊവ്വ','വ്യാഴം','ഞായർ'],0,'ബുധന് തൊട്ടുമുമ്പ്'],
+['ആന, സിംഹം, തത്ത, കടുവ ഇതിൽ വ്യത്യസ്തമായത് ഏത്?',['തത്ത','ആന','സിംഹം'],0,'ഒന്നിന് മാത്രം ചിറകുണ്ട്'],
+['കൂട്ടിൽ 3 തത്തകൾ ഉണ്ട്. 1 എണ്ണം പറന്നുപോയി. ബാക്കി എത്ര?',['1','2','4'],1,'3 ൽ നിന്ന് 1 കുറയ്ക്കൂ'],
+['റിലുവിന്റെ കൈയിൽ 5 മിഠായി ഉണ്ട്. 2 എണ്ണം ചേച്ചിക്ക് കൊടുത്തു. ബാക്കി എത്ര?',['3','2','7'],0,'5 − 2'],
+['ഒരു പെട്ടിയിൽ 6 പന്ത്, മറ്റൊരു പെട്ടിയിൽ 4 പന്ത്. ആകെ എത്ര പന്ത്?',['9','10','12'],1,'6 + 4'],
+['പകുതി ആപ്പിൾ + പകുതി ആപ്പിൾ = ?',['അര ആപ്പിൾ','ഒരു ആപ്പിൾ','രണ്ട് ആപ്പിൾ'],1,'രണ്ട് പകുതി ചേർന്നാൽ?'],
+['ഏറ്റവും വലിയ സംഖ്യ ഏത്?',['45','54','49'],1,'പത്തിന്റെ സ്ഥാനത്തെ അക്കം നോക്കൂ'],
+['ഏറ്റവും ചെറിയ സംഖ്യ ഏത്?',['31','13','23'],1,'ഏറ്റവും ചെറിയ പത്തിന്റെ അക്കം ഏതാണ്?'],
+['ചതുരത്തിന് എത്ര മൂലകൾ ഉണ്ട്?',['3','4','5'],1,'ഒരു ജനാല ഓർക്കൂ'],
+['ത്രികോണത്തിന് എത്ര വശങ്ങൾ ഉണ്ട്?',['3','4','2'],0,'"ത്രി" എന്നാൽ മൂന്ന്'],
+['തൊട്ടാൽ ഇലകൾ അടഞ്ഞുപോകുന്ന ചെടി ഏത്?',['തുളസി','തൊട്ടാവാടി','മുല്ല'],1,'പേരിൽ തന്നെ ഉത്തരമുണ്ട്'],
+['പകൽ തിളങ്ങും, ചൂടും വെളിച്ചവും തരും, രാത്രി മറയും. ഞാൻ ആര്?',['ചന്ദ്രൻ','സൂര്യൻ','നക്ഷത്രം'],1,'പകൽ ആകാശത്തെ രാജാവ്'],
+['രാത്രി ആകാശത്ത് വരും, ചിലപ്പോൾ വളഞ്ഞും ചിലപ്പോൾ വട്ടത്തിലും കാണും. ഞാൻ ആര്?',['സൂര്യൻ','വിമാനം','ചന്ദ്രൻ'],2,'അമ്പിളി മാമൻ'],
+['തലയിൽ പൂവുണ്ട്, പുലർച്ചെ എല്ലാവരെയും ഉണർത്തും. ഞാൻ ആര്?',['കോഴി','പൂച്ച','താറാവ്'],0,'കൂവും'],
+['പുറം പച്ച, ഉള്ളിൽ ചുവപ്പ്, കറുത്ത കുരുക്കൾ, വേനലിൽ കഴിക്കും. ഞാൻ ആര്?',['വാഴപ്പഴം','തണ്ണിമത്തൻ','ആപ്പിൾ'],1,'ഒരുപാട് വെള്ളമുള്ള പഴം'],
+['നാല് ചക്രം, സ്റ്റിയറിംഗ്, റോഡിലൂടെ ഓടി ആളുകളെ കൊണ്ടുപോകും. ഞാൻ ആര്?',['തോണി','കാർ','സൈക്കിൾ'],1,'സൈക്കിളിന് രണ്ട് ചക്രമേയുള്ളൂ'],
+['വെള്ളത്തിൽ അലിഞ്ഞുചേരുന്ന, ഭക്ഷണത്തിന് രുചി കൂട്ടുന്ന വെളുത്ത വസ്തു?',['ഉപ്പ്','കല്ല്','പഞ്ഞി'],0,'കറിയിൽ ഇടും'],
+['റിയ, അമ്മു, ദിയ: റിയ അമ്മുവിനേക്കാൾ ഉയരം കൂടുതൽ. അമ്മു ദിയയെക്കാൾ ഉയരം കൂടുതൽ. ഏറ്റവും ഉയരം കുറവ് ആർക്ക്?',['റിയ','അമ്മു','ദിയ'],2,'ആരെക്കാളും ഉയരം കുറവാണ് എന്ന് ചിന്തിക്കൂ'],
+['ബസ്സിൽ 10 പേർ ഉണ്ട്. 3 പേർ ഇറങ്ങി, 2 പേർ കയറി. ഇപ്പോൾ എത്ര പേർ?',['9','11','8'],0,'10 − 3 + 2'],
+['3 + 3 + 3 = ?',['6','9','12'],1,'മൂന്ന് മൂന്ന് തവണ'],
+['2 ആഴ്ചയിൽ എത്ര ദിവസം?',['7','12','14'],2,'ഒരാഴ്ച 7 ദിവസം'],
+['10 − 4 = ?',['6','5','7'],0,'പത്തിൽ നിന്ന് നാല് മാറ്റൂ'],
+['ഇതിൽ ഇരട്ട സംഖ്യ ഏത്?',['7','12','9'],1,'2 കൊണ്ട് ഹരിക്കാൻ പറ്റുന്നത്'],
+['ഇതിൽ ഒറ്റ സംഖ്യ ഏത്?',['8','5','10'],1,'2 കൊണ്ട് ഹരിച്ചാൽ ഒന്ന് ബാക്കി'],
+['ഒരു രൂപയിൽ എത്ര പൈസ?',['10','100','50'],1,'നൂറ്'],
+['സൂര്യൻ ഉദിക്കുന്ന ദിക്ക് ഏത്?',['പടിഞ്ഞാറ്','കിഴക്ക്','വടക്ക്'],1,'രാവിലെ അങ്ങോട്ട് നോക്കൂ'],
+['സൂര്യൻ അസ്തമിക്കുന്ന ദിക്ക് ഏത്?',['പടിഞ്ഞാറ്','കിഴക്ക്','തെക്ക്'],0,'ഉദിക്കുന്നതിന്റെ എതിർ വശം'],
+['വെള്ളം നന്നായി തണുപ്പിച്ചാൽ എന്ത് ആകും?',['പുക','ഐസ്','പാൽ'],1,'ഫ്രിഡ്ജിൽ കാണാം'],
+['വെള്ളം തിളപ്പിച്ചാൽ മുകളിലേക്ക് പോകുന്നത് എന്താണ്?',['നീരാവി','പൊടി','മണ്ണ്'],0,'പാത്രത്തിൽ നിന്ന് പുക പോലെ'],
+['ചെടിക്ക് വളരാൻ എന്താണ് വേണ്ടത്?',['വെള്ളവും വെളിച്ചവും','മിഠായി','കല്ല്'],0,'ദിവസവും നനയ്ക്കുന്നത് എന്തിന്?'],
+['ഏറ്റവും നീളമുള്ള കഴുത്ത് ഉള്ള ജീവി ഏത്?',['ആന','ജിറാഫ്','കുതിര'],1,'ഉയരമുള്ള മരത്തിലെ ഇല തിന്നും'],
+['ഇതിൽ മുട്ടയിടാത്ത ജീവി ഏത്?',['കോഴി','പൂച്ച','താറാവ്'],1,'കുഞ്ഞുങ്ങൾക്ക് പാൽ കൊടുക്കും'],
+['ഇതിൽ പാൽ തരുന്ന ജീവി ഏത്?',['മീൻ','കോഴി','പശു'],2,'രാവിലെ കറക്കും'],
+['മലയാളത്തിൽ ആദ്യത്തെ അക്ഷരം ഏത്?',['ക','അ','ആ'],1,'സ്വരാക്ഷരങ്ങളിൽ ഒന്നാമൻ'],
+['ഒരു ദിവസത്തിൽ എത്ര മണിക്കൂർ ഉണ്ട്?',['12','24','60'],1,'പകലും രാത്രിയും ചേർന്ന്'],
+['ട്രാഫിക് ലൈറ്റിൽ ചുവപ്പ് വെളിച്ചം കണ്ടാൽ എന്ത് ചെയ്യണം?',['പോകണം','നിൽക്കണം','ഓടണം'],1,'ചുവപ്പ് = അപകടം'],
+['മഴവില്ലിൽ എത്ര നിറങ്ങൾ ഉണ്ട്?',['5','7','10'],1,'ആഴ്ചയിലെ ദിവസങ്ങളുടെ അതേ എണ്ണം'],
+['കണ്ണ് കൊണ്ട് നമ്മൾ എന്ത് ചെയ്യും?',['കേൾക്കും','കാണും','മണക്കും'],1,'കാഴ്ച']
+];
+function shf(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function chQ(lvl){if(Math.random()<.45){const c=deckNext('ch2',CH2),ix=shf(c[1].map((_,i)=>i));return {q:c[0],o:ix.map(i=>c[1][i]),a:ix.indexOf(c[2]),h:c[3]||''}}
+const G=lvl===1?[mathQ2,wordQ,animQ,oddQ,seqQ]:lvl===2?[mathQ2,wordQ,geoQ,animQ,lingoQ,oddQ,seqQ,mixQ]:[geoQ,lingoQ,seqQ,mixQ,iqGen,mathQ2];let r;try{r=pk(G)()}catch(e){r=null}
+if(!r||!Array.isArray(r[1])||r[1].length<2)r=mathQ2();return {q:String(r[0]),o:r[1].map(String),a:r[2],h:''}}
+function tbCh(reset){if(reset||!TB.ch)TB.ch={n:0,lvl:1,st:0,cur:null,tr:0,gone:[],hint:0};const z=TB.ch;z.cur=chQ(z.lvl);z.tr=0;z.gone=[];z.hint=0;chShow('')}
+function chShow(msg){const z=TB.ch,c=z.cur,acts=[];c.o.forEach((o,i)=>{if(!z.gone.includes(i))acts.push([o,()=>chPick(i)])});
+const left=c.o.map((_,i)=>i).filter(i=>!z.gone.includes(i));
+if((c.h&&!z.hint)||left.length>2)acts.push(['💡 സൂചന',()=>{if(c.h&&!z.hint)z.hint=1;else{const w=left.filter(i=>i!==c.a);if(w.length)z.gone.push(w[Math.floor(Math.random()*w.length)])}chShow('')},'ghost']);
+acts.push(['🏠 മതി',tbMenu,'ghost']);
+bot(`<b>🔥 ചാലഞ്ച് ${z.n+1}</b> · ലെവൽ ${z.lvl}${z.st>1?` · 🔥 ${z.st} തുടർച്ചയായി`:''}${msg?'<br>'+msg:''}<br><br><b style='font-size:19px'>${esc(c.q)}</b>${z.hint&&c.h?`<br><span class='small'>💡 ${esc(c.h)}</span>`:''}`,acts)}
+function chPick(i){const z=TB.ch,c=z.cur;usr(c.o[i]);
+if(i!==c.a){z.tr++;z.st=0;z.gone.push(i);return chShow(pk(SOFT)+' ഒന്നുകൂടി ശ്രമിക്കൂ, നിനക്ക് പറ്റും! 💪')}
+const t=z.tr;z.n++;if(t===0)z.st++;else z.st=0;cinc('rch');dcnt('rch',1);store.set('chn',store.get('chn',0)+1);if(z.st>store.get('chb',0))store.set('chb',z.st);
+let sc=t===0?2:1;const T=today(),got=store.get('chs:'+T,0);if(sc&&got<14){sc=Math.min(sc,14-got);store.set('chs:'+T,got+sc);addStar(sc)}else sc=0;
+let x='';if(giveOnce('rchd',2))x+='<br>🌟 ഇന്നത്തെ ആദ്യ ചാലഞ്ച് ബോണസ് +2 ⭐';
+if(Math.random()<.16){store.set('coins',coins()+3);x+='<br>🎁 സർപ്രൈസ്! +3 🪙'}
+let lv='';if(z.n%5===0&&z.lvl<3){z.lvl++;store.set('coins',coins()+3);confetti();lv=`<br>🚀 ലെവൽ അപ്പ്! ഇനി ലെവൽ ${z.lvl}. +3 🪙`}else if(z.st===3)lv='<br>🔥 തുടർച്ചയായി 3 ശരി! സൂപ്പർ!';
+const how=t===0?'ആദ്യ ശ്രമത്തിൽ തന്നെ! ':t===1?'രണ്ടാം ശ്രമത്തിൽ കണ്ടുപിടിച്ചു! ':'വിട്ടുകൊടുക്കാതെ കണ്ടുപിടിച്ചു! ';
+bot(`${pk(PRAISE)}<br>${how}${sc?`+${sc} ⭐`:''}${x}${lv}<br><span class='small'>ഇന്ന് ${dcnt('rch')} ചാലഞ്ച് ജയിച്ചു</span>`,[['🔥 അടുത്ത ചാലഞ്ച്',()=>{usr('അടുത്തത്');tbCh()},'ok'],['🏠 മതി',tbMenu,'ghost']])}
+const _tma7=tbMenuActs;tbMenuActs=function(){const a=_tma7();a.unshift(['🔥 റിയയുടെ ചാലഞ്ച്',()=>{usr('ചാലഞ്ച്');tbCh(true)},'ok']);return a};
+const _vt11=viewTeacher;viewTeacher=function(first){_vt11(first);if(first&&TB&&!bdInfo().isToday&&dcnt('rch')===0)bot('🔥 റിലു, ഇന്നത്തെ ചാലഞ്ച് ഞാൻ പറയട്ടെ? ജയിച്ചാൽ ബോണസ് ⭐ ഉണ്ട്!',[['🔥 തുടങ്ങാം!',()=>{usr('തുടങ്ങാം');tbCh(true)},'ok'],...tbMenuActs().slice(1)])};
+/* ---------- പെറ്റ് ---------- */
+function petCard(){const c=bdc();if(!store.get('petOn',0)||!c.pn)return null;const T=today(),f=store.get('pf:'+T,0),w=store.get('pw:'+T,0),d=document.createElement('div');d.className='card';d.style.background='#fff4e0';
+d.innerHTML=`<div style='display:flex;align-items:center;gap:12px'><div style='font-size:52px'>${esc(c.pe||'🐾')}</div><div style='flex:1'><b style='font-size:20px'>${esc(c.pn)}</b><div class='small'>എന്റെ പെറ്റ് · ദിവസവും നോക്കണം 💜</div></div></div><div class='row' style='margin-top:8px'><button class='${f?'ghost':'ok'}' id='pfd' ${f?'disabled':''}>${f?'✅ ഭക്ഷണം കൊടുത്തു':'🍽️ ഭക്ഷണം കൊടുത്തു'}</button><button class='${w?'ghost':'ok'}' id='pwt' ${w?'disabled':''}>${w?'✅ വെള്ളം കൊടുത്തു':'💧 വെള്ളം കൊടുത്തു'}</button></div>`;
+d.querySelector('#pfd').onclick=()=>{store.set('pf:'+T,1);giveOnce('petf',1);viewHome()};d.querySelector('#pwt').onclick=()=>{store.set('pw:'+T,1);giveOnce('petw',1);viewHome()};return d}
+const _vh11=viewHome;viewHome=function(){_vh11();const p=petCard();if(p){const m=$('#main');m.insertBefore(p,m.children[1])}};
+/* ---------- ബാക്കപ്പ് ---------- */
+function bkData(inc){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('rilu:')||k==='rilu:qxtxt')continue;if(!inc&&k==='rilu:draws')continue;let v=localStorage.getItem(k);if(!inc&&k==='rilu:profile'){try{const p=JSON.parse(v);if(p.photo&&p.photo.length>200)delete p.photo;v=JSON.stringify(p)}catch(e){}}o[k]=v}return JSON.stringify({app:'rilu',v:APPV,d:today(),data:o})}
+function bkRestore(t){let j;try{j=JSON.parse(t)}catch(e){return toast('ഇത് ശരിയായ ബാക്കപ്പ് അല്ല')}if(!j||j.app!=='rilu'||!j.data)return toast('ഇത് ശരിയായ ബാക്കപ്പ് അല്ല');
+if(!confirm('ഇപ്പോഴുള്ള വിവരങ്ങൾക്ക് പകരം ബാക്കപ്പിലുള്ളത് വരും. തുടരട്ടെ?'))return;
+for(const k in j.data){if(k==='rilu:profile'){try{const n=JSON.parse(j.data[k]),o=JSON.parse(localStorage.getItem(k)||'{}');if(!n.photo&&o.photo)n.photo=o.photo;localStorage.setItem(k,JSON.stringify(n));continue}catch(e){}}localStorage.setItem(k,j.data[k])}
+toast('തിരിച്ചെടുത്തു ✅');setTimeout(()=>location.reload(),600)}
+function bkCopy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(()=>toast('കോപ്പി ചെയ്തു ✅ ഇനി എവിടെയെങ്കിലും പേസ്റ്റ് ചെയ്ത് സൂക്ഷിക്കൂ'),()=>bkFb(t))}catch(e){}bkFb(t)}
+function bkFb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('കോപ്പി ചെയ്തു ✅')}catch(e){toast('കോപ്പി ചെയ്യാൻ പറ്റിയില്ല, ഫയലായി സേവ് ചെയ്യൂ')}a.remove()}
+const _pf13=parentForm;parentForm=function(){_pf13();$('#par').insertAdjacentHTML('beforeend',`<hr><h2>💾 ബാക്കപ്പ്</h2><p class='small'>ഫോൺ മാറുമ്പോഴോ ആപ്പ് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുമ്പോഴോ റിലുവിന്റെ പോയിന്റുകളും ഓർമ്മകളും ബർത്ത്ഡേ സന്ദേശവും നഷ്ടപ്പെടാതിരിക്കാൻ ഇടയ്ക്ക് ബാക്കപ്പ് എടുക്കൂ.</p>
+<label class='chk' style='color:var(--ink)'><input type='checkbox' id='bki'>📸 ഫോട്ടോയും ചിത്രങ്ങളും ഉൾപ്പെടുത്തുക (വലിയ ഫയൽ)</label>
+<div class='row'><button class='ok' id='bkf'>📥 ഫയലായി സേവ് ചെയ്യൂ</button><button class='ghost' id='bkc'>📋 കോപ്പി ചെയ്യൂ</button></div>
+<label for='bkt'>തിരിച്ചെടുക്കാൻ: ബാക്കപ്പ് ഇവിടെ പേസ്റ്റ് ചെയ്യൂ</label><textarea id='bkt' rows='3' placeholder='ബാക്കപ്പ് വാചകം…'></textarea>
+<div class='row'><button class='ghost' id='bkr'>♻️ തിരിച്ചെടുക്കൂ</button><label class='ghost' style='padding:10px;border-radius:14px;cursor:pointer'>📂 ഫയൽ തിരഞ്ഞെടുക്കൂ<input type='file' id='bkfile' accept='.json,.txt,application/json,text/plain' style='display:none'></label></div>
+<p class='small' style='margin-top:10px'>ആപ്പ് പതിപ്പ് ${APPV}</p>`);
+$('#bkf').onclick=()=>{const t=bkData($('#bki').checked);try{const b=new Blob([t],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rilu-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('ഫയൽ സേവ് ചെയ്യുന്നു… (ഡൗൺലോഡ്സിൽ നോക്കൂ)')}catch(e){bkCopy(t)}};
+$('#bkc').onclick=()=>bkCopy(bkData($('#bki').checked));$('#bkr').onclick=()=>{const t=$('#bkt').value.trim();if(!t)return toast('ബാക്കപ്പ് പേസ്റ്റ് ചെയ്യൂ');bkRestore(t)};
+$('#bkfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bkt').value=r.result;toast('ഫയൽ വായിച്ചു, ഇനി "തിരിച്ചെടുക്കൂ" അമർത്തൂ')};r.readAsText(f)}};
+/* ---------- പുതിയ പതിപ്പ് അറിയിപ്പ് ---------- */
+function showUpd(){if($('#updb'))return;document.body.insertAdjacentHTML('beforeend',`<div id='updb' style='position:fixed;left:10px;right:10px;top:10px;z-index:60;background:#fff;border:3px solid #7a5cf0;border-radius:16px;padding:10px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px #0004'><span style='flex:1'>🆕 ആപ്പിന്റെ പുതിയ പതിപ്പ് ഉണ്ട്!</span><button class='ok' id='updg'>പുതുക്കൂ</button><button class='ghost' id='updx' aria-label='അടയ്ക്കൂ' style='min-height:40px'>✖</button></div>`);$('#updg').onclick=updNow;$('#updx').onclick=()=>$('#updb').remove()}
+function updNow(){const done=()=>location.reload();try{(navigator.serviceWorker?navigator.serviceWorker.getRegistrations():Promise.resolve([])).then(rs=>Promise.all(rs.map(r=>r.unregister()))).then(()=>window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):0).then(done,done)}catch(e){done()}}
+function chkUpd(){if(!navigator.onLine)return;try{fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/rilu-v(\d+)/);if(m&&+m[1]>APPV)showUpd()}).catch(()=>{})}catch(e){}}
+setTimeout(chkUpd,3000);setInterval(chkUpd,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 
 head();show();
 </script>
