@@ -1310,7 +1310,7 @@ qxLoad();
 const _pf12=parentForm;parentForm=function(){_pf12();$('#par').insertAdjacentHTML('beforeend',`<hr><p class='small'>📘 qa.txt ഫയലിൽ നിന്ന് ഇപ്പോൾ ${QX.length} ചോദ്യോത്തരങ്ങൾ പഠിച്ചിട്ടുണ്ട്. കൂടുതൽ ചേർക്കാൻ GitHub-ലെ qa.txt തുറന്ന് ഏറ്റവും താഴെ "ചോദ്യം | ഉത്തരം | വാക്കുകൾ" എന്ന ഒരു വരി ചേർത്താൽ മതി.</p>`)};
 
 /* ===== v11: റിയയുടെ ചാലഞ്ച്, പെറ്റ്, ബാക്കപ്പ്, പുതിയ പതിപ്പ് അറിയിപ്പ് ===== */
-const APPV=14;
+const APPV=15;
 const CH2=[
 ['2, 4, 6, 8, അടുത്ത സംഖ്യ ഏത്?',['9','10','12'],1,'രണ്ടിന്റെ പട്ടിക ഓർത്തുനോക്കൂ'],
 ['5, 10, 15, അടുത്തത്?',['18','25','20'],2,'ഓരോ തവണയും 5 കൂട്ടുന്നു'],
@@ -1529,7 +1529,8 @@ const PT_JOBS=[
 ['doctor','🩺','Doctor','ഡോക്ടർ',['Trainee Doctor','Junior Doctor','Doctor','Senior Doctor','Chief Doctor']],
 ['teacher','📚','Teacher','അധ്യാപിക',['Trainee Teacher','Junior Teacher','Teacher','Senior Teacher','Head Teacher']],
 ['farmer','👩‍🌾','Farmer','കർഷക',['Trainee Farmer','Junior Farmer','Farmer','Senior Farmer','Master Farmer']],
-['scientist','🔬','Scientist','ശാസ്ത്രജ്ഞ',['Trainee Scientist','Junior Scientist','Scientist','Senior Scientist','Great Scientist']]];
+['scientist','🔬','Scientist','ശാസ്ത്രജ്ഞ',['Trainee Scientist','Junior Scientist','Scientist','Senior Scientist','Great Scientist']],
+['makeup','💄','Makeup Artist','മേക്കപ്പ് ആർട്ടിസ്റ്റ്',['Trainee Artist','Junior Artist','Makeup Artist','Senior Artist','Star Artist']]];
 const PT_LV=[0,2,5,9,14];
 function ptJob(k){return PT_JOBS.find(j=>j[0]===k)}
 function ptS(){const s=store.get('ptw',null)||{};s.gems=s.gems==null?50:s.gems;s.shifts=s.shifts||{};s.cooked=s.cooked||{};s.made=s.made||0;s.clients=s.clients||0;s.quizzes=s.quizzes||0;s.own=s.own||null;s.av=s.av||null;return s}
@@ -1557,7 +1558,7 @@ ${j?`<div style='margin-top:10px;padding:10px;background:var(--bg);border-radius
 <h2 style='margin-top:12px'>📋 ഇന്നത്തെ ഷിഫ്റ്റ് <span class='small'>Today's Shift</span></h2>
 <div class='chk' style='color:var(--ink)'>${ck(rOk)} <span style='flex:1'>1. ദിനചര്യ (ഹോമിലെ 3 ദൗത്യങ്ങൾ)</span>${rOk?'':`<button class='ghost' id='goR' style='min-height:40px;padding:4px 10px'>ചെയ്യാം</button>`}</div>
 <div class='chk' style='color:var(--ink)'>${ck(cOk)} <span style='flex:1'>2. ചാലഞ്ച് (ഡെയ്‌ലി ചാലഞ്ച് / റിയയുടെ 3 ചാലഞ്ച്)</span>${cOk?'':`<button class='ghost' id='goC' style='min-height:40px;padding:4px 10px'>ചെയ്യാം</button>`}</div>
-<div class='chk' style='color:var(--ink)'>${ck(tOk)} <span style='flex:1'>3. ജോലി ടാസ്ക് ${Math.min(d.tasks,2)}/2 <span class='small'>(${j[0]==='chef'?'2 വിഭവം / ക്വിസ്':j[0]==='fashion'?'2 ക്ലയന്റ് ഔട്ട്ഫിറ്റ് / ക്വിസ്':'2 ക്വിസ്'})</span></span></div>
+<div class='chk' style='color:var(--ink)'>${ck(tOk)} <span style='flex:1'>3. ജോലി ടാസ്ക് ${Math.min(d.tasks,2)}/2 <span class='small'>(${j[0]==='chef'?'2 വിഭവം / ക്വിസ്':j[0]==='fashion'?'2 ക്ലയന്റ് ഔട്ട്ഫിറ്റ് / ക്വിസ്':j[0]==='makeup'?'2 മേക്കപ്പ് ക്ലയന്റ് / ക്വിസ്':'2 ക്വിസ്'})</span></span></div>
 ${d.claimed?`<p style='text-align:center;font-weight:800;color:#2f9e6b'>🎉 ഇന്നത്തെ ശമ്പളം കിട്ടി! നാളെ വീണ്ടും കാണാം.</p>`:`<button class='${rOk&&cOk&&tOk?'ok':'ghost'}' id='clm' style='width:100%;margin-top:8px'>💰 ശമ്പളം വാങ്ങൂ · Claim salary</button>`}`:`<p class='small' style='margin:8px 0 0'>ഒരു ജോലി തിരഞ്ഞെടുക്കൂ. ജോലിയുടെ ഷിഫ്റ്റ് പൂർത്തിയാക്കിയാൽ ശമ്പളവും ലെവലും കിട്ടും.</p>`}</div>
 <div class='card'><h2>🎁 ദിനചര്യ ബോണസ് <span class='small'>കളിക്കാതെയും കിട്ടും</span></h2>
 <button class='${rOk&&!d.rb?'ok':'ghost'}' id='rb' style='width:100%;margin:4px 0'>${d.rb?'✅ ദിനചര്യ ബോണസ് വാങ്ങി':rOk?'🎁 ദിനചര്യ ബോണസ് +40 💎':'🔒 ദിനചര്യ (3 ദൗത്യം) ചെയ്താൽ +40 💎'}</button>
@@ -1567,15 +1568,16 @@ ${d.claimed?`<p style='text-align:center;font-weight:800;color:#2f9e6b'>🎉 ഇ
 <button class='ok' id='pCook' style='min-height:84px'><span style='font-size:34px'>🍳</span><br>Cooking<br><span class='small' style='color:inherit'>പാചകം</span></button>
 <button class='alt' id='pDress' style='min-height:84px'><span style='font-size:34px'>👗</span><br>Dress-up & Shop<br><span class='small' style='color:inherit'>ഡ്രസ്സ്-അപ്പ്</span></button>
 <button class='ghost' id='pQuiz' style='min-height:84px'><span style='font-size:34px'>🧠</span><br>${j?j[2]+' Quiz':'Knowledge Quiz'}<br><span class='small'>അറിവ് ക്വിസ്</span></button>
+<button class='alt' id='pMake' style='min-height:84px;background:linear-gradient(135deg,#ff8fb8,#c77dff);color:#fff'><span style='font-size:34px'>💄</span><br>Makeup Studio<br><span class='small' style='color:inherit'>മേക്കപ്പ് സ്റ്റുഡിയോ</span></button>
 <button class='ghost' id='pBook' style='min-height:84px'><span style='font-size:34px'>📖</span><br>Recipe Book<br><span class='small'>${Object.keys(s.cooked).length}/${PT_RECIPES.length} dishes</span></button></div>
-<p class='small' style='margin:10px 0 0;text-align:center'>🔜 വരുന്നു: 💄 മേക്കപ്പ് സ്റ്റുഡിയോ · 🛍️ ഷോപ്പിംഗ് · 🏠 വീട് & ഫർണിച്ചർ</p></div>`;
+<p class='small' style='margin:10px 0 0;text-align:center'>🔜 വരുന്നു: 🛍️ ഷോപ്പിംഗ് · 🏠 വീട് & ഫർണിച്ചർ</p></div>`;
 $('#ptbk').onclick=()=>{tab='home';show()};
 document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const x=ptD();x.job=b.dataset.j;ptDv(x);ptHome()});
 const gr=$('#goR');if(gr)gr.onclick=()=>{tab='home';show()};const gc=$('#goC');if(gc)gc.onclick=()=>{viewTeacher(true);usr('Challenge');tbCh(true)};
 const cl=$('#clm');if(cl)cl.onclick=ptClaim;
 $('#rb').onclick=()=>{const x=ptD();if(x.rb)return;if(!ptRoutineOk())return toast('ആദ്യം ഹോമിലെ 3 ദൗത്യങ്ങൾ ചെയ്യൂ 😊');x.rb=1;ptDv(x);ptGem(40);ptHome()};
 $('#cb').onclick=()=>{const x=ptD();if(x.cb)return;if(!ptChalOk())return toast('ആദ്യം ഇന്നത്തെ ചാലഞ്ച് ചെയ്യൂ 💪');x.cb=1;ptDv(x);ptGem(20);ptHome()};
-$('#pCook').onclick=ptCookMenu;$('#pDress').onclick=()=>ptDressUp();$('#pQuiz').onclick=()=>ptQuiz(d.job||'');$('#pBook').onclick=ptBook}
+$('#pCook').onclick=ptCookMenu;$('#pDress').onclick=()=>ptDressUp();$('#pQuiz').onclick=()=>ptQuiz(d.job||'');$('#pBook').onclick=ptBook;$('#pMake').onclick=()=>ptMakeup()}
 function ptClaim(){const d=ptD(),j=ptJob(d.job);if(!j||d.claimed)return;if(!ptRoutineOk())return toast('ആദ്യം ദിനചര്യ (3 ദൗത്യം) ചെയ്യൂ 📋');if(!ptChalOk())return toast('ആദ്യം ചാലഞ്ച് ചെയ്യൂ 💪');if(d.tasks<2)return toast('ജോലി ടാസ്ക് 2 എണ്ണം കൂടി ചെയ്യൂ 🛠️');
 const s=ptS(),before=ptLevel(j[0]);d.claimed=1;ptDv(d);s.shifts[j[0]]=(s.shifts[j[0]]||0)+1;ptSv(s);const lv=ptLevel(j[0]),sal=30+10*lv;ptGem(sal);const g=ptStar(2);try{confetti()}catch(e){}cinc('ptshift');
 const up=lv>before;$('#main').innerHTML=`<div class='card' style='text-align:center'><div style='font-size:64px'>${j[1]}</div><h2>Shift complete! 🎉</h2><p style='font-size:18px'>Well done, ${j[4][lv]}!<br>ഇന്നത്തെ ശമ്പളം: <b>${sal} 💎</b>${g?` · +${g} ⭐`:''}</p>${up?`<p style='font-size:20px;font-weight:800;color:#d6336c'>🚀 Level up! ഇപ്പോൾ നീ: ${j[4][lv]}</p>`:''}<p class='small'>${s.shifts[j[0]]} shifts · നീ മിടുക്കിയാണ്! 💜</p><button class='ok' id='bk2' style='width:100%'>Play Town ലേക്ക്</button></div>`;$('#bk2').onclick=ptHome;try{sayEn('Shift complete! Well done!')}catch(e){}}
@@ -1617,17 +1619,17 @@ const PT_METH={Bake:'ഓവനിൽ ബേക്ക് ചെയ്യുക',F
 function ptShf(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
 function ptCookMenu(){const s=ptS(),d=ptD();$('#main').innerHTML=`<div class='card'><div id='bkh'></div><h2>🍳 Cooking Kitchen <span class='small'>പാചകം</span></h2>${ptHdr()}<p class='small'>ഒരു വിഭവം തിരഞ്ഞെടുക്കൂ. ചേരുവകൾ ഇംഗ്ലീഷിൽ പഠിക്കാം! ${d.job==='chef'?'<b>👩‍🍳 Chef ടാസ്ക്: '+Math.min(d.tasks,2)+'/2</b>':''}</p><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px'>${PT_RECIPES.map((r,i)=>`<button data-r='${i}' class='${s.cooked[r[1]]?'ok':'ghost'}' style='padding:6px 2px;min-height:78px;font-size:12px;line-height:1.15'><span style='font-size:30px'>${r[0]}</span><br>${r[1]}${s.cooked[r[1]]?'<br>'+'⭐'.repeat(s.cooked[r[1]]):''}</button>`).join('')}</div></div>`;
 $('#bkh').appendChild(ptBack());document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>ptCook(+b.dataset.r))}
-function ptCook(i){const r=PT_RECIPES[i],steps=r[4];let k=0,mis=0,phase='ing';const bowl=[];
+function ptCook(i){const r=PT_RECIPES[i],steps=r[4];let k=0,mis=0,lock=0,phase='ing';const bowl=[];
 const draw=(msg)=>{if(phase==='ing'){const st=steps[k],ing=PT_ING[st[0]],pool=Object.keys(PT_ING).filter(x=>!steps.some(y=>y[0]===x)),opts=ptShf([...steps.slice(k).map(y=>y[0]),...ptShf(pool).slice(0,Math.max(2,5-(steps.length-k)))]).slice(0,6);if(!opts.includes(st[0]))opts[0]=st[0];
 $('#main').innerHTML=`<div class='card'><div id='bkh'></div><h2 style='text-align:center'>${r[0]} ${r[1]} <span class='small'>${r[2]}</span></h2><div style='display:flex;gap:4px;justify-content:center;margin:4px 0'>${steps.map((x,q)=>`<span style='width:${100/steps.length-4}%;height:8px;border-radius:5px;background:${q<k?'#5fd39a':q===k?'#ffc533':'var(--line)'}'></span>`).join('')}</div>
 <div style='background:linear-gradient(#fff6e0,#ffe9c2);border-radius:18px;padding:10px;text-align:center;color:#4a3320'><div class='small' style='color:#8a6a3a'>Step ${k+1} of ${steps.length}</div><div style='font-size:21px;font-weight:800'>Add ${st[1]} ${st[0]}</div><div style='font-size:14px'>${st[1]} ${ing[1]} ചേർക്കൂ</div></div>
-<div style='min-height:58px;font-size:34px;text-align:center;margin:8px 0;background:var(--bg);border-radius:16px;padding:6px'>${bowl.length?'🥣 '+bowl.join(' '):'<span class="small">🥣 ബൗൾ ഒഴിഞ്ഞതാണ്</span>'}</div>
+${ptBowl(bowl)}
 <div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px'>${opts.map(o=>`<button data-o='${o}' class='ghost' style='padding:6px 2px;min-height:78px;font-size:13px;line-height:1.1'><span style='font-size:32px'>${PT_ING[o][0]}</span><br>${o}<br><span class='small'>${PT_ING[o][1]}</span></button>`).join('')}</div><p id='ms' class='small' style='text-align:center;min-height:20px' aria-live='polite'>${msg||''}</p></div>`;
 $('#bkh').appendChild(ptBack(ptCookMenu));try{sayEn('Add '+st[1]+' '+st[0])}catch(e){}
-document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o===st[0]){bowl.push(ing[0]);k++;try{beep(880)}catch(e){}if(k>=steps.length){phase='meth';draw('')}else draw('✅ Good! ശരി!')}else{mis++;b.disabled=true;b.style.opacity='.35';$('#ms').textContent='ഇത് അല്ല, ഒന്നുകൂടി നോക്കൂ 😊 (Try again!)'}})}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o===st[0]){if(lock)return;lock=1;ptFly(b,ing[0],()=>{bowl.push(ing[0]);k++;lock=0;try{beep(880)}catch(e){}if(k>=steps.length){phase='meth';draw('')}else draw('✅ Good! ശരി!')})}else{mis++;b.disabled=true;b.style.opacity='.35';$('#ms').textContent='ഇത് അല്ല, ഒന്നുകൂടി നോക്കൂ 😊 (Try again!)'}})}
 else if(phase==='meth'){const M=Object.keys(PT_METH),o=ptShf([r[3],...ptShf(M.filter(x=>x!==r[3])).slice(0,2)]);
-$('#main').innerHTML=`<div class='card'><div id='bkh'></div><h2 style='text-align:center'>${r[0]} ${r[1]}</h2><div style='font-size:34px;text-align:center;background:var(--bg);border-radius:16px;padding:8px'>🥣 ${bowl.join(' ')}</div><p style='font-size:19px;font-weight:800;text-align:center'>ഇനി എന്ത് ചെയ്യണം?<br><span class='small'>What do we do now?</span></p>${o.map(x=>`<button data-m='${x}' class='ghost' style='width:100%;margin:4px 0'>${x} · <span class='small'>${PT_METH[x]}</span></button>`).join('')}<p id='ms' class='small' style='text-align:center'></p></div>`;$('#bkh').appendChild(ptBack(ptCookMenu));
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m===r[3]){try{sayEn(r[3]+'!')}catch(e){}ptDone()}else{mis++;b.disabled=true;b.style.opacity='.35';$('#ms').textContent='ഇല്ല, ഒന്നുകൂടി ചിന്തിക്കൂ 😊'}})}};
+$('#main').innerHTML=`<div class='card'><div id='bkh'></div><h2 style='text-align:center'>${r[0]} ${r[1]}</h2>${ptBowl(bowl)}<p style='font-size:19px;font-weight:800;text-align:center'>ഇനി എന്ത് ചെയ്യണം?<br><span class='small'>What do we do now?</span></p>${o.map(x=>`<button data-m='${x}' class='ghost' style='width:100%;margin:4px 0'>${x} · <span class='small'>${PT_METH[x]}</span></button>`).join('')}<p id='ms' class='small' style='text-align:center'></p></div>`;$('#bkh').appendChild(ptBack(ptCookMenu));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m===r[3]){if(lock)return;lock=1;try{sayEn(r[3]+'!')}catch(e){}ptMethAnim(r[3],r[0],ptDone)}else{mis++;b.disabled=true;b.style.opacity='.35';$('#ms').textContent='ഇല്ല, ഒന്നുകൂടി ചിന്തിക്കൂ 😊'}})}};
 const ptDone=()=>{const s=ptS(),st=mis===0?3:mis<=2?2:1,first=!s.cooked[r[1]];s.cooked[r[1]]=Math.max(s.cooked[r[1]]||0,st);s.made++;ptSv(s);const gem=(first?8:4)+st*2;ptGem(gem);const g=mis===0?ptStar(1):0;const task=ptTask('chef');cinc('ptcook');try{confetti()}catch(e){}
 $('#main').innerHTML=`<div class='card' style='text-align:center'><div id='bkh' style='text-align:left'></div><div style='font-size:90px;line-height:1.1'>${r[0]}</div><h2>${r[1]} is ready! 🎉</h2><div style='font-size:30px'>${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><p>${st===3?'Perfect! ഒരു തെറ്റും ഇല്ല! 👏':st===2?'Very good! 😊':'Good try! അടുത്ത തവണ കൂടുതൽ നന്നാകും 💪'}<br>+${gem} 💎${g?' · +1 ⭐':''}${task?'<br>👩‍🍳 Chef task +1':''}${first?'<br>📖 Recipe Book ൽ ചേർത്തു!':''}</p><button class='ok' id='again' style='width:100%'>🍳 അടുത്ത വിഭവം</button><button class='ghost' id='bk3' style='width:100%;margin-top:6px'>🏘️ Play Town</button></div>`;$('#bkh').appendChild(ptBack());$('#again').onclick=ptCookMenu;$('#bk3').onclick=ptHome;try{sayEn('Well done chef! The '+r[1]+' is ready!')}catch(e){}};
 draw('')}
@@ -1722,17 +1724,17 @@ const clothes=(a.dress?(()=>{const it=PT_ITEMS.dress[a.dress[0]];return it[3](PT
 let shoes='';if(a.shoes){const it=PT_ITEMS.shoes[a.shoes[0]];shoes=it[3](PT_COL[a.shoes[1]],sk)}
 const vb=o.vb||'0 0 200 300';
 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${o.w||180}" ${o.h?`height="${o.h}"`:''} role="img" aria-label="അവതാർ" style="display:block;margin:auto">${o.bg===false?'':`<rect x="-20" y="-20" width="240" height="340" fill="none"/>`}
-${back}${accB}${bagB}
+<ellipse cx="100" cy="289" rx="50" ry="6" fill="#0000001f"/>${back}${accB}${bagB}
 <rect x="85" y="186" width="13" height="88" rx="6" fill="${sk}"/><rect x="102" y="186" width="13" height="88" rx="6" fill="${sk}"/>
 <path d="M76 122 Q58 152 60 192" stroke="${sk}" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M124 122 Q142 152 140 192" stroke="${sk}" stroke-width="12" stroke-linecap="round" fill="none"/>
 <rect x="72" y="112" width="56" height="76" rx="18" fill="${sk}"/>
 ${clothes}${shoes}${accF.includes('Scarf')?'':''}
 <rect x="92" y="98" width="16" height="20" rx="6" fill="${sk}"/>
 <circle cx="64" cy="76" r="7" fill="${sk}"/><circle cx="136" cy="76" r="7" fill="${sk}"/><circle cx="100" cy="72" r="38" fill="${sk}"/>
-<ellipse cx="87" cy="76" rx="5" ry="6.5" fill="#3a2a2a"/><ellipse cx="113" cy="76" rx="5" ry="6.5" fill="#3a2a2a"/><circle cx="89" cy="73.5" r="2" fill="#fff"/><circle cx="115" cy="73.5" r="2" fill="#fff"/>
+<ellipse class="ptey" cx="87" cy="76" rx="5" ry="6.5" fill="#3a2a2a"/><ellipse class="ptey" cx="113" cy="76" rx="5" ry="6.5" fill="#3a2a2a"/><circle cx="89" cy="73.5" r="2" fill="#fff"/><circle cx="115" cy="73.5" r="2" fill="#fff"/>
 <path d="M80 66 Q87 62 94 66 M106 66 Q113 62 120 66" stroke="#5a3a22" stroke-width="2" fill="none" stroke-linecap="round"/>
 <path d="M92 90 Q100 98 108 90" stroke="#c0485f" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="78" cy="88" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="122" cy="88" r="5" fill="#ff8fa3" opacity=".45"/>
-${hfront}${PT_BANG(hc)}${hatF}${accF}${bagF}</svg>`}
+${hfront}${PT_BANG(hc)}<path d="M72 50 Q84 38 100 36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25" fill="none"/>${hatF}${accF}${bagF}${o.over||''}</svg>`}
 const PT_VB={look:'30 0 140 190',top:'30 90 140 120',dress:'20 90 160 190',bottom:'40 165 120 125',shoes:'50 230 100 65',hat:'30 0 140 100',bag:'20 90 160 150',acc:'30 20 140 150'};
 /* ---------- ഡ്രസ്സ്-അപ്പ് ---------- */
 const PT_REQ=[
@@ -1780,6 +1782,160 @@ $('#main').innerHTML=`<div class='card' style='text-align:center'><div id='bkh' 
 /* ---------- ബാഡ്ജുകൾ ---------- */
 {const _b=badges;badges=function(){const a=_b(),s=ptS(),sh=Object.values(s.shifts).reduce((x,y)=>x+y,0),dn=Object.keys(s.cooked).length,mx=Math.max(0,...PT_JOBS.map(j=>ptLevel(j[0])));
 a.push(['🍳','ആദ്യ വിഭവം','First Dish',dn>=1,'ഒരു വിഭവം ഉണ്ടാക്കൂ'],['🥘','കൊച്ചു ഷെഫ്','Little Chef',dn>=8,'8 വിഭവങ്ങൾ'],['👩‍🍳','മാസ്റ്റർ ഷെഫ്','Master Chef',dn>=PT_RECIPES.length,'എല്ലാ വിഭവങ്ങളും'],['💼','ആദ്യ ഷിഫ്റ്റ്','First Shift',sh>=1,'ആദ്യ ജോലി ഷിഫ്റ്റ്'],['🛠️','കഠിനാധ്വാനി','Hard Worker',sh>=7,'7 ഷിഫ്റ്റുകൾ'],['🏘️','ടൗൺ ഹീറോ','Town Hero',sh>=20,'20 ഷിഫ്റ്റുകൾ'],['🌟','ലെവൽ ടോപ്പ്','Job Master',mx>=4,'ഒരു ജോലിയിൽ ലെവൽ 5'],['👗','ഫാഷൻ സ്റ്റാർ','Fashion Star',(s.clients||0)>=5,'5 ക്ലയന്റ് ഔട്ട്ഫിറ്റ്'],['🧠','ടൗൺ ജീനിയസ്','Town Genius',(s.quizzes||0)>=10,'10 ക്വിസ് പൂർത്തിയാക്കൂ']);return a}}
+
+/* ===== v15: ശബ്ദ സ്വിച്ച്, പാചക അനിമേഷൻ, ഡ്രസ്സ്-അപ്പ് ഭംഗി, മേക്കപ്പ് സ്റ്റുഡിയോ ===== */
+{const st=document.createElement('style');st.textContent=`
+.ptsc{position:relative;height:170px;border-radius:18px;overflow:hidden;margin:6px 0}
+.ptsc .ptc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ptsc b,.ptsc i{position:absolute;font-style:normal;font-weight:400}
+.ptshk{display:inline-block;animation:ptshk .35s infinite}
+.ptfast{animation-duration:.14s}
+.ptup{bottom:30px;font-size:26px;animation:ptup 1.3s infinite}
+.ptdn{top:0;font-size:24px;animation:ptdn 1.8s infinite}
+.ptfl{bottom:2px;font-size:30px;animation:ptfl .5s infinite}
+.ptglow{display:inline-block;animation:ptglow 1s infinite}
+.ptbub{bottom:36px;width:12px;height:12px;border-radius:50%;background:#ffffffcc;border:2px solid #fff;animation:ptbub 1s infinite}
+.ptbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.ptbar i{display:block;height:100%;background:linear-gradient(90deg,#ffc533,#ff6f91);animation:ptbar 2s linear forwards}
+.ptw .ptbowl{animation:ptwob .3s}
+.ptpopA{animation:ptpop .4s}
+.ptidle svg{animation:ptbob 3.2s ease-in-out infinite}
+.ptey{transform-box:fill-box;transform-origin:center;animation:ptblink 4.5s infinite}
+.ptsp{position:absolute;font-size:22px;pointer-events:none;animation:ptsprk 1s forwards}
+@keyframes ptshk{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5px) rotate(-6deg)}75%{transform:translateX(5px) rotate(6deg)}}
+@keyframes ptup{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+@keyframes ptdn{0%{transform:translateY(-30px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(190px) rotate(270deg);opacity:.2}}
+@keyframes ptfl{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.2,1.4) translateY(-6px)}}
+@keyframes ptglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35) drop-shadow(0 0 10px #ffb347)}}
+@keyframes ptspin{to{transform:rotate(360deg)}}
+@keyframes ptpud{0%,100%{transform:translateY(40px)}50%{transform:translateY(-20px)}}
+@keyframes ptflip{0%,100%{transform:rotateX(0)}50%{transform:rotateX(180deg)}}
+@keyframes ptbub{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-70px) scale(1.1);opacity:0}}
+@keyframes ptbar{from{width:0}to{width:100%}}
+@keyframes ptwob{0%,100%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.09,.9)}70%{transform:translateX(-50%) scale(.96,1.05)}}
+@keyframes ptpop{0%{transform:scale(.95)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes ptbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ptblink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes ptsprk{0%{opacity:0;transform:translateY(8px) scale(.5)}40%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.2)}}
+@keyframes ptorb{to{transform:rotate(360deg)}}
+@keyframes ptdrop{0%{transform:translateY(-30px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.ptdrop{display:inline-block;animation:ptdrop .35s}
+`;document.head.appendChild(st)}
+/* ---------- ശബ്ദം / സംസാരം ഓൺ-ഓഫ് ---------- */
+function ptVox(){return !!store.get('vox',1)}
+try{const _sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){if(ptVox())_sp(u)}}catch(e){}
+{const _p=parentForm;parentForm=function(){_p();const l=$('#snd')&&$('#snd').closest('label');if(l){l.insertAdjacentHTML('afterend',`<label class='chk' style='color:var(--ink)'><input type='checkbox' id='vox' ${ptVox()?'checked':''}>🗣️ സംസാരം / വായിച്ച് കേൾപ്പിക്കൽ ഓൺ</label>`);$('#vox').onchange=()=>{store.set('vox',$('#vox').checked?1:0);if(!$('#vox').checked){try{speechSynthesis.cancel()}catch(e){}}}}}}
+{const _h=ptHdr;ptHdr=function(){return _h()+`<div style='display:flex;gap:6px;margin:0 0 8px'><button class='ghost' data-sndt style='min-height:38px;padding:2px 10px;font-size:13px'>${store.get('snd',1)?'🔊 ശബ്ദം ഓൺ':'🔇 ശബ്ദം ഓഫ്'}</button><button class='ghost' data-voxt style='min-height:38px;padding:2px 10px;font-size:13px'>${ptVox()?'🗣️ സംസാരം ഓൺ':'🤐 സംസാരം ഓഫ്'}</button></div>`}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sndt],[data-voxt]');if(!b)return;if(b.hasAttribute('data-sndt')){const v=store.get('snd',1)?0:1;store.set('snd',v);b.textContent=v?'🔊 ശബ്ദം ഓൺ':'🔇 ശബ്ദം ഓഫ്'}else{const v=ptVox()?0:1;store.set('vox',v);if(!v){try{speechSynthesis.cancel()}catch(x){}}b.textContent=v?'🗣️ സംസാരം ഓൺ':'🤐 സംസാരം ഓഫ്'}});
+/* ---------- പാചക അനിമേഷൻ ---------- */
+function ptBowl(bowl){const n=bowl.length,fill=Math.min(100,n*17);return `<div id='bowl' style='position:relative;height:118px;background:linear-gradient(#fff3d6,#ffe0a8);border-radius:16px;overflow:hidden;margin:8px 0'>
+<div style='position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#d49a5a,#b9803f)'></div>
+<div class='ptbowl' style='position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:170px;height:78px;background:#fff;border:4px solid #7a5cf0;border-top:0;border-radius:0 0 90px 90px/0 0 78px 78px;overflow:hidden'>
+<div style='position:absolute;left:0;right:0;bottom:0;height:${fill}%;background:linear-gradient(#ffd98a,#ffb866);opacity:.8'></div>
+<div style='position:absolute;inset:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;padding:0 10px 6px;font-size:20px;line-height:1.05'>${bowl.map(x=>`<span class='ptdrop'>${x}</span>`).join('')}</div></div>
+<div style='position:absolute;left:50%;bottom:86px;transform:translateX(-50%);width:182px;height:12px;border-radius:50%;background:#e4dcff;border:3px solid #7a5cf0'></div>
+${n?'':`<div class='small' style='position:absolute;top:8px;left:0;right:0;text-align:center'>🥣 ബൗൾ ഒഴിഞ്ഞതാണ്</div>`}</div>`}
+function ptFly(b,e,cb){const bw=document.getElementById('bowl');if(!bw){cb();return}const a=b.getBoundingClientRect(),t=bw.getBoundingClientRect(),f=document.createElement('span');f.textContent=e;f.style.cssText=`position:fixed;left:${a.left+a.width/2-18}px;top:${a.top+8}px;font-size:36px;z-index:90;pointer-events:none;transition:transform .6s cubic-bezier(.3,-.3,.6,1),opacity .6s`;document.body.appendChild(f);try{beep(520,.06)}catch(x){}
+requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${t.left+t.width/2-a.left-a.width/2}px,${t.top+t.height*.45-a.top-8}px) scale(.7) rotate(200deg)`}));
+setTimeout(()=>{f.remove();if(!document.body.contains(bw))return;bw.classList.add('ptw');try{beep(300,.08)}catch(x){}setTimeout(()=>{if(document.body.contains(bw))cb()},260)},640)}
+const PT_MAN={Bake:'Baking',Fry:'Frying',Cook:'Cooking',Boil:'Boiling',Freeze:'Freezing',Blend:'Blending',Toast:'Toasting',Mix:'Mixing',Grill:'Grilling',Chill:'Chilling'};
+function ptMethAnim(m,emo,cb){const nm=PT_MAN[m]||m,P=(n,f)=>Array.from({length:n},(_,i)=>f(i,Math.round(8+i*(78/Math.max(1,n-1))),((i*.31)%1.3).toFixed(2))).join('');
+const steam=P(4,(i,x,d)=>`<b class='ptup' style='left:${x+4}%;animation-delay:${d}s'>💨</b>`),flames=P(5,(i,x,d)=>`<b class='ptfl' style='left:${x}%;animation-delay:${d}s'>🔥</b>`),bubs=P(7,(i,x,d)=>`<i class='ptbub' style='left:${x}%;animation-delay:${d}s'></i>`),snow=P(6,(i,x,d)=>`<b class='ptdn' style='left:${x}%;animation-delay:${d}s'>❄️</b>`);
+let bg='linear-gradient(#ffe9c2,#ffc98a)',inner='';
+switch(m){
+case 'Bake':bg='linear-gradient(#5a2a1a,#2e1410)';inner=`<div class='ptc'><div style='width:190px;height:120px;border-radius:14px;background:#3a3a46;border:5px solid #888;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ff9a3c,#ffcf6a)'><span class='ptglow' style='font-size:62px'>${emo}</span></div></div>${flames}`;break;
+case 'Fry':bg='linear-gradient(#ffe9c2,#ffc98a)';inner=`<div class='ptc'><span class='ptshk' style='font-size:84px'>🍳</span><span class='ptshk' style='position:absolute;font-size:30px;top:52px'>${emo}</span></div>${steam}`;break;
+case 'Cook':case 'Boil':bg='linear-gradient(#e6f3ff,#b9ddff)';inner=`<div class='ptc'><span class='ptshk' style='font-size:86px'>🍲</span></div>${bubs}${steam}`;break;
+case 'Freeze':case 'Chill':bg='linear-gradient(#e6f6ff,#a9d8ff)';inner=`<div class='ptc'><span class='ptshk' style='font-size:76px'>${emo}</span></div>${snow}`;break;
+case 'Blend':bg='linear-gradient(#f3e6ff,#d6b9ff)';inner=`<div class='ptc'><span class='ptshk ptfast' style='font-size:76px'>${emo}</span><span style='position:absolute;font-size:50px;animation:ptspin .5s linear infinite;opacity:.8'>🌀</span></div>`;break;
+case 'Toast':bg='linear-gradient(#ffe9c2,#ffc98a)';inner=`<div class='ptc'><div style='width:150px;height:84px;border-radius:14px;background:#c9ced6;border:4px solid #8a9099;display:flex;align-items:flex-start;justify-content:center;overflow:hidden'><span style='font-size:62px;animation:ptpud 1s ease-in-out infinite;margin-top:6px'>${emo}</span></div></div>${steam}`;break;
+case 'Mix':bg='linear-gradient(#e8f9ee,#bfe9cf)';inner=`<div class='ptc'><span style='font-size:70px'>🥣</span><div style='position:absolute;width:120px;height:120px;animation:ptorb 1.1s linear infinite'><span style='position:absolute;left:44px;top:-8px;font-size:38px'>🥄</span></div></div>`;break;
+case 'Grill':bg='linear-gradient(#4a2a1a,#241410)';inner=`<div class='ptc' style='bottom:30px'><span style='font-size:70px;display:inline-block;animation:ptflip 1s ease-in-out infinite'>${emo}</span></div>${flames}`;break;
+default:inner=`<div class='ptc'><span class='ptshk' style='font-size:80px'>${emo}</span></div>`}
+$('#main').innerHTML=`<div class='card' style='text-align:center'><div class='ptsc' style='background:${bg}'>${inner}</div><h2>${nm}… <span class='small'>${PT_METH[m]||''}</span></h2><div class='ptbar'><i></i></div><p class='small'>കുറച്ച് കാത്തിരിക്കൂ 😊</p></div>`;
+[0,600,1200,1800].forEach((t,i)=>setTimeout(()=>{try{beep(380+i*70,.07)}catch(e){}},t));
+setTimeout(()=>{if(document.querySelector('.ptsc'))cb()},2100)}
+/* ---------- ഡ്രസ്സ്-അപ്പ് ഭംഗി ---------- */
+{const _d=ptDressUp;ptDressUp=function(a,b){_d(a,b);const sv=document.querySelector('#main svg');if(!sv)return;const bx=sv.parentElement;if(!bx||!/linear-gradient\(#ffe6f1/.test(bx.getAttribute('style')||''))return;bx.style.position='relative';bx.classList.add('ptidle','ptpopA');['✨','💖','✨'].forEach((x,i)=>{const s=document.createElement('span');s.className='ptsp';s.textContent=x;s.style.left=(22+i*28)+'%';s.style.top=(30+i*14)+'%';s.style.animationDelay=(i*.12)+'s';bx.appendChild(s)})}}
+/* ---------- മേക്കപ്പ് സ്റ്റുഡിയോ ---------- */
+const PT_MK=[['lip','💄','Lipstick','ലിപ്സ്റ്റിക്'],['shadow','👁️','Eyeshadow','ഐഷാഡോ'],['blush','🌸','Blush','ബ്ലഷ്'],['liner','✏️','Eyeliner','ഐലൈനർ'],['lash','🦋','Lashes','കൺപീലി'],['brow','🖊️','Eyebrows','പുരികം'],['spark','✨','Sparkle','തിളക്കം'],['sticker','⭐','Stickers','സ്റ്റിക്കർ'],['paint','🖌️','Face paint','ഫേസ് പെയിന്റ്'],['hair','💇','Hair colour','മുടിയുടെ നിറം']];
+const PT_MKLIP=[['#e8453c','Red'],['#ff6f91','Pink'],['#ff9ab8','Light pink'],['#c2185b','Berry'],['#7a1f3d','Wine'],['#ff8a50','Orange'],['#b565d9','Purple'],['#3b3b4a','Black'],['#f4a6a0','Peach'],['#ffffff','White']];
+const PT_MKSH=[['#ff9ab8','Pink'],['#b565d9','Purple'],['#4da3ff','Blue'],['#5fd39a','Green'],['#ffc533','Gold'],['#c9ced6','Silver'],['#ff8a50','Orange'],['#8a5a3c','Brown'],['#c4b5fd','Lilac'],['#3b3b4a','Black']];
+const PT_MKBL=[['#ff6f91','Pink'],['#ff8a50','Orange'],['#e8453c','Red'],['#b565d9','Purple'],['#ffb3a7','Peach'],['#ff9ab8','Rose']];
+const PT_MKBR=[['#5a3a22','Brown'],['#222222','Black'],['#9b5a2a','Auburn'],['#d9a441','Blonde'],['#7a5cf0','Purple'],['#4da3ff','Blue']];
+const PT_MKLN=[['None',''],['Thin black','#222'],['Wing black','#222'],['Wing blue','#2b6cb0'],['Wing purple','#7a5cf0'],['Wing pink','#e0407a']];
+const PT_MKHN=['Black','Brown','Auburn','Blonde','Red','Pink','Purple','Blue'];
+const PT_MKSTK=['⭐','❤️','🌸','🦋','🌈','🎀','✨','🐱'];
+const PT_MKLS=['Classic','Heart','Wide'];
+const PT_MKREQ=[
+['Party glam 🎉','പാർട്ടി ലുക്ക്: ചുവപ്പ്/പിങ്ക്/ബെറി ലിപ്സ്റ്റിക് + ഐഷാഡോ + ബ്ലഷ്',m=>m.lip!=null&&['#e8453c','#ff6f91','#c2185b'].includes(PT_MKLIP[m.lip][0])&&m.shadow!=null&&m.blush!=null],
+['Natural look 🌿','നാച്ചുറൽ ലുക്ക്: ബ്ലഷ് + ഇളം ലിപ്സ്റ്റിക് (പീച്ച്/ഇളം പിങ്ക്/പിങ്ക്). സ്റ്റിക്കറോ പെയിന്റോ വേണ്ട',m=>m.blush!=null&&m.lip!=null&&['#f4a6a0','#ff9ab8','#ff6f91'].includes(PT_MKLIP[m.lip][0])&&!m.stk.length&&!m.paint.length],
+['Princess sparkle 👑','പ്രിൻസസ്: പിങ്ക് ലിപ്സ്റ്റിക് + തിളക്കം (ഗ്ലിറ്റർ) + ❤️ അല്ലെങ്കിൽ 🎀 സ്റ്റിക്കർ',m=>m.lip!=null&&['#ff6f91','#ff9ab8'].includes(PT_MKLIP[m.lip][0])&&(m.glitC||m.glitE)&&m.stk.some(x=>x[0]==='❤️'||x[0]==='🎀')],
+['Rock star 🎸','റോക്ക് സ്റ്റാർ: ബ്ലാക്ക് വിങ് ഐലൈനർ + വൈൻ/ബ്ലാക്ക്/ബെറി ലിപ്സ്റ്റിക് + ⭐ സ്റ്റിക്കർ',m=>m.liner===2&&m.lip!=null&&['#7a1f3d','#3b3b4a','#c2185b'].includes(PT_MKLIP[m.lip][0])&&m.stk.some(x=>x[0]==='⭐')],
+['Butterfly face 🦋','ബട്ടർഫ്ലൈ: ഫേസ് പെയിന്റ് കൊണ്ട് 2 വര വരയ്ക്കൂ + 🦋 സ്റ്റിക്കർ',m=>m.paint.length>=2&&m.stk.some(x=>x[0]==='🦋')],
+['Garden fairy 🧚','ഗാർഡൻ ഫെയറി: പച്ച/ഗോൾഡ് ഐഷാഡോ + കുരുക്കൾ (freckles) + 🌸 സ്റ്റിക്കർ',m=>m.shadow!=null&&['#5fd39a','#ffc533'].includes(PT_MKSH[m.shadow][0])&&m.freck&&m.stk.some(x=>x[0]==='🌸')]];
+let ptMk=null;
+function ptMkNew(t){return {lip:null,lipS:0,shadow:null,blush:null,liner:0,lash:0,brow:null,freck:0,glitC:0,glitE:0,gem:0,stk:[],paint:[],hist:[],hc:null,tool:t||'lip',pc:0,pw:0,se:'⭐'}}
+function ptStarP(x,y,r,c){let p='';for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.35:r;p+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}return `<path d="${p}Z" fill="${c}"/>`}
+function ptMkOver(m){let o=`<defs><clipPath id="mkclip"><circle cx="100" cy="72" r="38"/></clipPath></defs>`;
+if(m.shadow!=null){const c=PT_MKSH[m.shadow][0];o+=`<g fill="${c}"><ellipse cx="87" cy="67" rx="9" ry="4.6" opacity=".35"/><ellipse cx="87" cy="67.5" rx="7" ry="3.4" opacity=".5"/><ellipse cx="113" cy="67" rx="9" ry="4.6" opacity=".35"/><ellipse cx="113" cy="67.5" rx="7" ry="3.4" opacity=".5"/></g>`}
+if(m.blush!=null){const c=PT_MKBL[m.blush][0];o+=`<g fill="${c}"><circle cx="77" cy="88" r="8.5" opacity=".3"/><circle cx="77" cy="88" r="5.5" opacity=".4"/><circle cx="123" cy="88" r="8.5" opacity=".3"/><circle cx="123" cy="88" r="5.5" opacity=".4"/></g>`}
+if(m.brow!=null){const c=PT_MKBR[m.brow][0];o+=`<path d="M79 65.5 Q87 60.5 95 64.5 M105 64.5 Q113 60.5 121 65.5" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+if(m.liner){const c=PT_MKLN[m.liner][1];o+=`<g stroke="${c}" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M80.5 72.5 Q87 68.2 94 72.2 M106 72.2 Q113 68.2 119.5 72.5"/>${m.liner>=2?`<path d="M80.5 72.5 L75.5 68.5 M119.5 72.5 L124.5 68.5" stroke-width="2"/>`:''}</g>`}
+if(m.lash){const L=m.lash===2?4.2:2.6;o+=`<g stroke="#222" stroke-width="1.1" stroke-linecap="round"><path d="M81.5 73 l-${L} -${L*.7} M84.5 70.6 l-${L*.7} -${L} M88.5 69.6 l-${L*.2} -${L} M92 70 l${L*.3} -${L*.95}"/><path d="M118.5 73 l${L} -${L*.7} M115.5 70.6 l${L*.7} -${L} M111.5 69.6 l${L*.2} -${L} M108 70 l-${L*.3} -${L*.95}"/></g>`}
+if(m.lip!=null){const c=PT_MKLIP[m.lip][0],P=['M90.5 89.5 Q95 85.5 100 87.5 Q105 85.5 109.5 89.5 Q100 98.5 90.5 89.5Z','M90 88.5 Q93.5 83.3 100 87.5 Q106.5 83.3 110 88.5 Q100 99.5 90 88.5Z','M88.5 89 Q100 84 111.5 89 Q100 100 88.5 89Z'][m.lipS];o+=`<path d="${P}" fill="${c}"/><ellipse cx="100" cy="92.4" rx="3.2" ry="1.1" fill="#fff" opacity=".35"/>`}
+if(m.freck)o+=`<g fill="#b5651d" opacity=".65">${[[88,84],[92,86.5],[96,83.5],[104,83.5],[108,86.5],[112,84],[84,87],[116,87],[90,81],[110,81]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".8"/>`).join('')}</g>`;
+if(m.glitC)o+=[[76,90,2.3,'#ffd84d'],[81,85,1.6,'#fff'],[124,90,2.3,'#ffd84d'],[119,85,1.6,'#fff'],[72,82,1.4,'#fff'],[128,82,1.4,'#fff']].map(a=>ptStarP(a[0],a[1],a[2],a[3])).join('');
+if(m.glitE)o+=[[84,66,1.8,'#fff'],[92,68,1.4,'#ffd84d'],[116,66,1.8,'#fff'],[108,68,1.4,'#ffd84d'],[80,69,1.2,'#ffd84d'],[120,69,1.2,'#ffd84d']].map(a=>ptStarP(a[0],a[1],a[2],a[3])).join('');
+if(m.gem)o+=`<path d="M100 42.5 L104.2 47.5 L100 53 L95.8 47.5Z" fill="#4da3ff" stroke="#fff" stroke-width=".8"/><path d="M100 42.5 L100 53" stroke="#fff" stroke-width=".5" opacity=".7"/>`;
+o+=`<g id="mkpaint" clip-path="url(#mkclip)">${m.paint.map(s=>`<polyline points="${s.p.map(a=>a.join(',')).join(' ')}" stroke="${s.c}" stroke-width="${s.w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`).join('')}${m.stk.map(s=>`<text x="${s[1]}" y="${s[2]}" font-size="9" text-anchor="middle" dominant-baseline="central">${s[0]}</text>`).join('')}</g>`;
+return o}
+function ptMkFace(){const m=ptMk,a=ptAvOf();a.hat=null;a.bag=null;a.acc={};if(m.hc!=null)a.hc=m.hc;return ptAvatar(a,{vb:'54 26 92 94',w:250,over:ptMkOver(m)})}
+function ptMkBind(){const sv=document.querySelector('#mkface svg');if(!sv)return;sv.style.touchAction='none';sv.style.maxWidth='100%';sv.style.height='auto';const m=ptMk;
+const pos=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());return [+q.x.toFixed(1),+q.y.toFixed(1)]};let cur=null,poly=null;
+sv.onpointerdown=e=>{const [x,y]=pos(e);if(m.tool==='sticker'){m.stk.push([m.se,x,y]);m.hist.push('s');try{beep(760,.07)}catch(_){}ptMkRefresh(1);return}
+if(m.tool==='paint'){e.preventDefault();try{sv.setPointerCapture(e.pointerId)}catch(_){}cur={c:PT_COL[m.pc],w:m.pw?5:2.6,p:[[x,y]]};poly=document.createElementNS('http://www.w3.org/2000/svg','polyline');poly.setAttribute('stroke',cur.c);poly.setAttribute('stroke-width',cur.w);poly.setAttribute('fill','none');poly.setAttribute('stroke-linecap','round');poly.setAttribute('stroke-linejoin','round');poly.setAttribute('opacity','.9');poly.setAttribute('points',x+','+y+' '+(x+.1)+','+y);const g=sv.querySelector('#mkpaint');if(g)g.appendChild(poly)}};
+sv.onpointermove=e=>{if(!cur)return;const [x,y]=pos(e);cur.p.push([x,y]);poly.setAttribute('points',cur.p.map(a=>a.join(',')).join(' '))};
+sv.onpointerup=sv.onpointercancel=()=>{if(cur){if(cur.p.length===1)cur.p.push([cur.p[0][0]+.1,cur.p[0][1]]);m.paint.push(cur);m.hist.push('p');cur=null;poly=null;try{beep(640,.05)}catch(_){}}}}
+function ptMkPanel(){const m=ptMk,sw=(arr,sel,k)=>`<div class='row' style='flex-wrap:wrap'>${arr.map((c,i)=>`<button data-mk='${k}:${i}' aria-label='${c[1]||c}' style='width:42px;height:42px;border-radius:50%;background:${c[0]||c};border:4px solid ${i===sel?'#7a5cf0':'#ddd'};padding:0;min-height:42px'></button>`).join('')}</div>`;
+const nm=(arr,i)=>i==null?'—':(arr[i][1]||arr[i]),t=m.tool,bt=(k,on,tx)=>`<button data-mk='${k}' class='${on?'ok':'ghost'}' style='min-height:42px;padding:4px 10px;font-size:13px'>${tx}</button>`;
+let h='';
+if(t==='lip')h=sw(PT_MKLIP,m.lip,'lip')+`<div class='small'>Colour: <b>${nm(PT_MKLIP,m.lip)}</b></div><div class='row' style='margin-top:6px'>${PT_MKLS.map((x,i)=>bt('lipS:'+i,i===m.lipS,x)).join('')}${bt('lip:-1',false,'✖ Remove')}</div>`;
+else if(t==='shadow')h=sw(PT_MKSH,m.shadow,'shadow')+`<div class='small'>Colour: <b>${nm(PT_MKSH,m.shadow)}</b></div>${bt('shadow:-1',false,'✖ Remove')}`;
+else if(t==='blush')h=sw(PT_MKBL,m.blush,'blush')+`<div class='small'>Colour: <b>${nm(PT_MKBL,m.blush)}</b></div>${bt('blush:-1',false,'✖ Remove')}`;
+else if(t==='liner')h=`<div class='row' style='flex-wrap:wrap'>${PT_MKLN.map((x,i)=>bt('liner:'+i,i===m.liner,x[0])).join('')}</div>`;
+else if(t==='lash')h=`<div class='row'>${['None','Natural','Long'].map((x,i)=>bt('lash:'+i,i===m.lash,x)).join('')}</div>`;
+else if(t==='brow')h=sw(PT_MKBR,m.brow,'brow')+`<div class='small'>Colour: <b>${nm(PT_MKBR,m.brow)}</b></div>${bt('brow:-1',false,'✖ Remove')}`;
+else if(t==='spark')h=`<div class='row' style='flex-wrap:wrap'>${bt('tg:glitC',m.glitC,'✨ Cheek glitter')}${bt('tg:glitE',m.glitE,'⭐ Eye glitter')}${bt('tg:freck',m.freck,'🟤 Freckles')}${bt('tg:gem',m.gem,'💎 Face gem')}</div>`;
+else if(t==='sticker')h=`<div class='row' style='flex-wrap:wrap'>${PT_MKSTK.map(x=>`<button data-mk='se:${x}' class='${x===m.se?'ok':'ghost'}' style='font-size:26px;min-height:46px;padding:2px 10px'>${x}</button>`).join('')}</div><div class='small'>👆 മുഖത്ത് തൊട്ടാൽ സ്റ്റിക്കർ പതിയും (${m.stk.length})</div>`;
+else if(t==='paint')h=sw(PT_COL.map((c,i)=>[c,PT_COLN[i]]),m.pc,'pc')+`<div class='small'>Colour: <b>${PT_COLN[m.pc]}</b> · 👆 മുഖത്ത് വിരൽ കൊണ്ട് വരയ്ക്കൂ</div><div class='row' style='margin-top:6px'>${bt('pw:0',!m.pw,'Thin')}${bt('pw:1',m.pw,'Thick')}</div>`;
+else h=sw(PT_HAIRC.map((c,i)=>[c,PT_MKHN[i]]),m.hc==null?ptAvOf().hc:m.hc,'hc')+`<div class='small'>Hair: <b>${PT_MKHN[m.hc==null?ptAvOf().hc:m.hc]}</b></div>`;
+return h}
+function ptMkRefresh(pop){const f=$('#mkface'),p=$('#mkpanel');if(f){f.innerHTML=ptMkFace();ptMkBind();if(pop){f.classList.remove('ptpopA');void f.offsetWidth;f.classList.add('ptpopA')}}if(p){p.innerHTML=ptMkPanel();ptMkPanelBind()}}
+function ptMkPanelBind(){document.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const m=ptMk,[k,v]=b.dataset.mk.split(':');
+if(k==='se'){m.se=v;ptMkRefresh(0);return}
+if(k==='tg'){m[v]=m[v]?0:1}
+else if(['lip','shadow','blush','brow'].includes(k)){m[k]=+v<0?null:+v}
+else if(['lipS','liner','lash','pc','pw','hc'].includes(k)){m[k]=+v}
+try{beep(700,.07)}catch(e){}ptMkRefresh(1)})}
+function ptMakeup(){if(!ptMk)ptMk=ptMkNew();const m=ptMk,d=ptD(),rq=d.mq!=null&&d.mq>=0?PT_MKREQ[d.mq]:null;
+$('#main').innerHTML=`<div class='card'><div id='bkh'></div><h2>💄 Makeup Studio <span class='small'>മേക്കപ്പ്</span></h2>${ptHdr()}
+${rq?`<div style='background:#fff3c4;color:#4a3320;border-radius:14px;padding:10px;margin-bottom:8px'><b>💁‍♀️ Client: ${rq[0]}</b><br><span style='font-size:14px'>${rq[1]}</span><br><button class='ok' id='mkshow' style='margin-top:6px;min-height:42px'>✨ ക്ലയന്റിനെ കാണിക്കൂ</button></div>`:`<button class='ghost' id='mknew' style='width:100%;margin-bottom:8px'>💁‍♀️ ഒരു ക്ലയന്റ് റിക്വസ്റ്റ് എടുക്കൂ ${d.job==='makeup'?'(Makeup Artist ടാസ്ക്)':''}</button>`}
+<div id='mkface' class='ptidle' style='background:linear-gradient(#ffe6f1,#e9e2ff);border-radius:20px;padding:6px 0;touch-action:none'></div>
+<div style='display:flex;gap:6px;margin:8px 0'><button class='ghost' id='mkundo' style='flex:1;min-height:42px'>↩️ Undo</button><button class='ghost' id='mkclr' style='flex:1;min-height:42px'>🧼 Clear all</button></div>
+<div style='display:flex;gap:4px;overflow-x:auto;margin:4px 0'>${PT_MK.map(c=>`<button data-mt='${c[0]}' class='${c[0]===m.tool?'ok':'ghost'}' style='flex:0 0 auto;min-height:50px;padding:4px 9px;font-size:11px;line-height:1.1'>${c[1]}<br>${c[2]}</button>`).join('')}</div>
+<div id='mkpanel' style='margin-top:6px'></div></div>`;
+$('#bkh').appendChild(ptBack());ptMkRefresh(0);
+document.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{m.tool=b.dataset.mt;const c=PT_MK.find(x=>x[0]===m.tool);try{sayEn(c[2])}catch(e){}document.querySelectorAll('[data-mt]').forEach(x=>x.className=x.dataset.mt===m.tool?'ok':'ghost');ptMkRefresh(0)});
+$('#mkundo').onclick=()=>{const h=m.hist.pop();if(h==='s')m.stk.pop();else if(h==='p')m.paint.pop();ptMkRefresh(0)};
+$('#mkclr').onclick=()=>{ptMk=ptMkNew(m.tool);ptMakeup()};
+const nw=$('#mknew');if(nw)nw.onclick=()=>{const x=ptD();x.mq=Math.floor(Math.random()*PT_MKREQ.length);ptDv(x);try{sayEn('A new client is here!')}catch(e){}ptMakeup()};
+const sh=$('#mkshow');if(sh)sh.onclick=()=>{const r=PT_MKREQ[ptD().mq];if(!r[2](ptMk)){try{beep(300)}catch(e){}return toast('ഇനിയും ഒരുക്കാനുണ്ട്! 👆 റിക്വസ്റ്റ് ഒന്നുകൂടി വായിക്കൂ 😊')}
+const s=ptS();s.mkc=(s.mkc||0)+1;ptSv(s);const x=ptD();x.mq=-1;ptDv(x);ptGem(12);const g=ptStar(1),task=ptTask('makeup');cinc('ptmakeup');try{confetti()}catch(e){}
+const face=ptMkFace();$('#main').innerHTML=`<div class='card' style='text-align:center'><div id='bkh' style='text-align:left'></div><h2>Your client loves it! 🎉</h2><div class='ptpopA' style='background:linear-gradient(#ffe6f1,#e9e2ff);border-radius:20px;padding:6px 0'>${face}</div><p style='font-size:18px'>Beautiful work, artist! 👏<br>+12 💎${g?' · +1 ⭐':''}${task?'<br>💄 Artist task +1':''}</p><button class='ok' id='nx' style='width:100%'>💁‍♀️ അടുത്ത ക്ലയന്റ്</button><button class='ghost' id='bk5' style='width:100%;margin-top:6px'>🏘️ Play Town</button></div>`;$('#bkh').appendChild(ptBack());
+$('#nx').onclick=()=>{ptMk=ptMkNew(m.tool);const y=ptD();y.mq=Math.floor(Math.random()*PT_MKREQ.length);ptDv(y);ptMakeup()};$('#bk5').onclick=ptHome;try{sayEn('Your client loves it! Beautiful work!')}catch(e){}}}
+PT_Q.makeup=[['Which tool is used on lips?','Lipstick','Comb','Spoon'],['ബ്ലഷ് പുരട്ടുന്നത് എവിടെ?','കവിളിൽ','കാലിൽ','കൈമുട്ടിൽ'],['Which one is for eyes?','Eyeshadow','Lipstick','Nail polish'],['മുഖം വൃത്തിയാക്കാൻ എന്ത് ചെയ്യണം?','മുഖം കഴുകണം','ചെളി പുരട്ടണം','ഒന്നും വേണ്ട'],['Blue + Yellow = ?','Green','Orange','Purple'],['കണ്ണിന്റെ അരികിൽ വരയ്ക്കുന്നത്?','Eyeliner','Lipstick','Blush'],['ഉറങ്ങുന്നതിന് മുമ്പ് മേക്കപ്പ് എന്ത് ചെയ്യണം?','കഴുകി കളയണം','ഇട്ടുകൊണ്ട് ഉറങ്ങണം','ഒന്നും വേണ്ട'],['Which one is a lipstick colour?','Red','Table','Window'],['"Eyebrow" എന്നാൽ?','പുരികം','മൂക്ക്','ചെവി'],['"Lips" എന്നാൽ?','ചുണ്ടുകൾ','കണ്ണുകൾ','പല്ലുകൾ']];
+{const _b=badges;badges=function(){const a=_b(),n=ptS().mkc||0;a.push(['💄','മേക്കപ്പ് സ്റ്റാർ','Makeup Star',n>=3,'3 മേക്കപ്പ് ക്ലയന്റ്'],['👑','ഗ്ലാം ക്വീൻ','Glam Queen',n>=12,'12 മേക്കപ്പ് ക്ലയന്റ്']);return a}}
 
 head();show();
 </script>
