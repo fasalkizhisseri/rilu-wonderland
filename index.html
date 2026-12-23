@@ -1310,7 +1310,7 @@ qxLoad();
 const _pf12=parentForm;parentForm=function(){_pf12();$('#par').insertAdjacentHTML('beforeend',`<hr><p class='small'>📘 qa.txt ഫയലിൽ നിന്ന് ഇപ്പോൾ ${QX.length} ചോദ്യോത്തരങ്ങൾ പഠിച്ചിട്ടുണ്ട്. കൂടുതൽ ചേർക്കാൻ GitHub-ലെ qa.txt തുറന്ന് ഏറ്റവും താഴെ "ചോദ്യം | ഉത്തരം | വാക്കുകൾ" എന്ന ഒരു വരി ചേർത്താൽ മതി.</p>`)};
 
 /* ===== v11: റിയയുടെ ചാലഞ്ച്, പെറ്റ്, ബാക്കപ്പ്, പുതിയ പതിപ്പ് അറിയിപ്പ് ===== */
-const APPV=18;
+const APPV=19;
 const CH2=[
 ['2, 4, 6, 8, അടുത്ത സംഖ്യ ഏത്?',['9','10','12'],1,'രണ്ടിന്റെ പട്ടിക ഓർത്തുനോക്കൂ'],
 ['5, 10, 15, അടുത്തത്?',['18','25','20'],2,'ഓരോ തവണയും 5 കൂട്ടുന്നു'],
@@ -2070,6 +2070,26 @@ async function ptDec(code,obj){const b=s=>Uint8Array.from(atob(s),c=>c.charCodeA
 function ptApplyPack(d){let n=0;const t=(k,ok)=>{if(d[k]!=null&&ok(d[k])){store.set(k,d[k]);n++}};t('bdl',x=>x&&typeof x==='object');t('thc',x=>x&&typeof x==='object');t('vch',x=>typeof x==='string');t('hmn',x=>x&&typeof x==='object');t('hmOn',x=>x===0||x===1);return n}
 {const _p=parentForm;parentForm=function(){_p();$('#par').insertAdjacentHTML('beforeend',`<hr><h2>🔐 ലെറ്റർ ഫയൽ ഇറക്കുമതി</h2><p class='small'>പപ്പ തന്ന കോഡ് ഇവിടെ അടിച്ചാൽ ലെറ്ററുകളും സൂചനകളും ഈ ഫോണിൽ ചേരും. ഇന്റർനെറ്റ് വേണം.</p><div class='row'><input id='imc17' placeholder='കോഡ് (ഉദാ: ABCD-EFGH-JKMN)' maxlength='20' autocapitalize='characters' style='flex:1;min-width:0;text-transform:uppercase'><button class='ok' id='imb17'>⬇️ ഇറക്കുമതി</button></div><p id='imm17' class='small' aria-live='polite'></p>`);
 $('#imb17').onclick=async()=>{const m=$('#imm17'),c=$('#imc17').value;if(!c.trim()){m.textContent='കോഡ് അടിക്കൂ';return}m.textContent='⏳ കുറച്ച് കാത്തിരിക്കൂ...';try{const r=await fetch('letters.enc?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('nofile');const o=await r.json();let d;try{d=await ptDec(c,o)}catch(e){m.textContent='❌ കോഡ് ശരിയല്ല, ഒന്നുകൂടി നോക്കൂ';return}const n=ptApplyPack(d);m.textContent='✅ ഇറക്കുമതി ചെയ്തു ('+n+' ഭാഗം). താഴെ "സൂക്ഷിക്കൂ" അമർത്തേണ്ട, ഇത് തനിയെ സൂക്ഷിച്ചു.';toast('ലെറ്റർ ചേർത്തു 💌');setTimeout(parentForm,1500)}catch(e){m.textContent='❌ ഫയൽ കിട്ടിയില്ല. ഇന്റർനെറ്റ് നോക്കൂ, അല്ലെങ്കിൽ പപ്പയോട് പറയൂ'}}}}
+
+/* v19: സ്പിൻ അമർത്തുമ്പോൾ ബാക്കിയുള്ളത് കാണിക്കൽ */
+const _vs19=viewSpin;
+function sp19(){const T=today(),all=todoItems(),left=all.filter(x=>!x.done),n=all.length,d=n-left.length;
+const rows=left.map(x=>x.t==='m'?`<div class='chk' style='margin:6px 0'><span style='flex:1'>${x.label}</span><button class='alt' data-m19='${x.k}' style='min-height:40px;padding:4px 14px'>തുടങ്ങാം ▶</button></div>`:`<label class='chk' style='margin:6px 0;color:var(--ink)'><input type='checkbox' data-t19='${all.indexOf(x)}'>${esc(x.label)}</label>`).join('');
+const hmOk=store.get('hmOn',1);
+$('#main').innerHTML=`<div class='card'><button class='ghost' id='bk19'>← ഹോം</button><h2 style='margin-top:8px'>🎡 സർപ്രൈസ് സ്പിൻ</h2><div style='font-size:50px;text-align:center'>🔒🎡</div><p style='text-align:center;font-weight:800;font-size:19px'>ഇന്ന് ഇനി <span style='color:#7a5cf0'>${left.length}</span> കാര്യം ചെയ്താൽ സ്പിൻ കിട്ടും!</p><div style='height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0'><div style='height:100%;width:${Math.round(d*100/n)}%;background:linear-gradient(90deg,#ffd36e,#ff9ec4)'></div></div><div class='small' style='text-align:center'>${d} / ${n} കഴിഞ്ഞു</div></div>
+<div class='card'><h2>👇 ബാക്കിയുള്ളത്</h2>${rows}</div>
+<div class='card'><h2>🎯 വേറെ ചാലഞ്ചുകൾ</h2><div class='small' style='margin-bottom:6px'>ഇവ ചെയ്താലും ⭐ നക്ഷത്രങ്ങൾ കിട്ടും:</div>
+<button class='alt' id='o1' style='width:100%;margin:4px 0'>🏘️ റിലൂസ് വേൾഡ്: ജോലി, പാചകം, ഡ്രസ്സപ്പ്, മേക്കപ്പ്</button>
+${hmOk?`<button class='alt' id='o2' style='width:100%;margin:4px 0'>🐹 കീക്കോ & കീക്കിയെ നോക്കാം</button>`:''}
+<button class='alt' id='o3' style='width:100%;margin:4px 0'>🎮 കളികൾ</button>
+<div class='small' style='margin-top:8px'>🔁 സ്പിന്നിൽ "വീണ്ടും കറക്കൂ" വീണാൽ എക്സ്ട്രാ സ്പിൻ കിട്ടും!</div></div>`;
+$('#bk19').onclick=show;
+document.querySelectorAll('[data-m19]').forEach(b=>b.onclick=()=>mission(b.dataset.m19));
+document.querySelectorAll('[data-t19]').forEach(b=>b.onchange=()=>{tickItem(all[+b.dataset.t19],b.checked);viewSpin()});
+const g=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+g('#o1',()=>{try{ptHome()}catch(e){tab='games';show()}});g('#o2',()=>{try{hmHome()}catch(e){show()}});g('#o3',()=>{tab='games';show()});
+window.scrollTo(0,0)}
+viewSpin=function(){const T=today();if(store.get('spin:'+T,-1)<0&&store.get('xs',0)<=0&&!spinReady())return sp19();return _vs19()};
 
 head();show();
 </script>
